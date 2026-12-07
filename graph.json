@@ -2,14 +2,14 @@
   "schema_version": 1,
   "toolchain": "leanprover/lean4:v4.33.1",
   "stats": {
-    "audited_declarations": 409,
+    "audited_declarations": 436,
     "root_hubs": 7,
     "root_theorems": 74,
-    "contrib_modules": 16,
-    "contrib_theorems": 31,
+    "contrib_modules": 20,
+    "contrib_theorems": 36,
     "open_targets": 0,
     "closed_targets": 5,
-    "total_edges": 138
+    "total_edges": 185
   },
   "open_targets": [],
   "nodes": [
@@ -19,7 +19,7 @@
       "layer": "contrib",
       "edge_type": "strengthen",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Contrib.AsymmetricLogitStability.subsumes_theorem",
@@ -51,6 +51,14 @@
       "layer": "contrib",
       "edge_type": "compose",
       "status": "verified",
+      "in_degree": 1
+    },
+    {
+      "id": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "module": "SlopMath.Contrib.FiniteEntropyTransport.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
       "in_degree": 0
     },
     {
@@ -59,7 +67,7 @@
       "layer": "contrib",
       "edge_type": "bridge",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Contrib.HoeffdingFinite.main",
@@ -67,7 +75,7 @@
       "layer": "contrib",
       "edge_type": "close_target",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 2
     },
     {
       "id": "SlopMath.Contrib.IntervalArgmaxCertificate.main",
@@ -107,6 +115,14 @@
       "layer": "contrib",
       "edge_type": "close_target",
       "status": "verified",
+      "in_degree": 1
+    },
+    {
+      "id": "SlopMath.Contrib.PerturbedMarkovStability.main",
+      "module": "SlopMath.Contrib.PerturbedMarkovStability.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
       "in_degree": 0
     },
     {
@@ -115,7 +131,7 @@
       "layer": "contrib",
       "edge_type": "close_target",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Contrib.RobustDiagonalDominance.main",
@@ -136,6 +152,14 @@
     {
       "id": "SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope",
       "module": "SlopMath.Contrib.SoftmaxArgmaxMargin.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "module": "SlopMath.Contrib.SoftmaxSamplingDrift.Proof",
       "layer": "contrib",
       "edge_type": "compose",
       "status": "verified",
@@ -206,12 +230,20 @@
       "in_degree": 0
     },
     {
+      "id": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "module": "SlopMath.Contrib.UniformBoundedHoeffding.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
       "id": "SlopMath.Contrib.UniformSubGaussianErrors.main",
       "module": "SlopMath.Contrib.UniformSubGaussianErrors.Proof",
       "layer": "contrib",
       "edge_type": "compose",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Roots.CombinatorialOpt.bnb_branch_dominated",
@@ -262,6 +294,14 @@
       "in_degree": 0
     },
     {
+      "id": "SlopMath.Roots.Concentration.FiniteDist.expect.eq_1",
+      "module": "SlopMath.Contrib.FiniteEntropyTransport.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
       "id": "SlopMath.Roots.Concentration.FiniteDist.mk.inj",
       "module": "SlopMath.Roots.Concentration",
       "layer": "root",
@@ -291,7 +331,7 @@
       "layer": "contrib",
       "edge_type": "compose",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Roots.Concentration.FiniteDist.prob_le_one",
@@ -315,7 +355,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 3
+      "in_degree": 5
     },
     {
       "id": "SlopMath.Roots.Concentration.FiniteDist.weight_nonneg",
@@ -331,7 +371,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Roots.Concentration.SubGaussian.sigmaSq_pos",
@@ -371,7 +411,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "SlopMath.Roots.Concentration.union_bound_finset",
@@ -379,7 +419,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "SlopMath.Roots.InfoOpt.klDiv.eq_1",
@@ -451,7 +491,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 2
+      "in_degree": 3
     },
     {
       "id": "SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation",
@@ -483,7 +523,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 2
+      "in_degree": 3
     },
     {
       "id": "SlopMath.Roots.InfoOpt.softmax_shift_invariant",
@@ -499,7 +539,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "SlopMath.Roots.Numeric.Interval.Mem.eq_1",
@@ -795,7 +835,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "SlopMath.Roots.Sampling.tvDist_nonneg",
@@ -819,7 +859,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Roots.Spectral.contraction_iterate_bound",
@@ -1038,6 +1078,71 @@
     {
       "from": "SlopMath.Contrib.DobrushinGeometricMixing.main",
       "to": "SlopMath.Roots.Sampling.tvDist_nonneg",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.InfoOpt.softmax",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Targets.T003_HoeffdingLemma.target._proof_1",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.expect",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.InfoOpt.logSumExp",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.Concentration.SubGaussian",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.weight",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.support",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.Concentration.SubGaussian.mgf_le",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Contrib.HoeffdingFinite.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Contrib.FiniteGibbsVariational.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.InfoOpt.klDiv",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.FiniteEntropyTransport.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.sum_eq_one",
       "edge_type": "compose"
     },
     {
@@ -1261,6 +1366,31 @@
       "edge_type": "close_target"
     },
     {
+      "from": "SlopMath.Contrib.PerturbedMarkovStability.main",
+      "to": "SlopMath.Roots.Sampling.tvDist",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.PerturbedMarkovStability.main",
+      "to": "SlopMath.Roots.Sampling.tvDist._proof_1",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.PerturbedMarkovStability.main",
+      "to": "SlopMath.Roots.Sampling.tvDist_triangle",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.PerturbedMarkovStability.main",
+      "to": "SlopMath.Contrib.PerturbedLyapunovDecay.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.PerturbedMarkovStability.main",
+      "to": "SlopMath.Contrib.DobrushinGeometricMixing.main",
+      "edge_type": "compose"
+    },
+    {
       "from": "SlopMath.Contrib.PinskerFinite.main",
       "to": "SlopMath.Roots.Sampling.tvDist",
       "edge_type": "close_target"
@@ -1332,6 +1462,61 @@
     },
     {
       "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Roots.Sampling.tvDist",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Roots.InfoOpt.softmax",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Contrib.PinskerFinite.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Targets.T001_PinskerFinite.target._proof_1",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Roots.InfoOpt.softmax_sum_eq_one",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Roots.Sampling.tvDist_event_bound",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Contrib.AsymmetricLogitStability.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Roots.InfoOpt.klDiv",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "to": "SlopMath.Roots.InfoOpt.softmax_pos",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
       "to": "SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log",
       "edge_type": "compose"
     },
@@ -1426,6 +1611,76 @@
       "edge_type": "reduce"
     },
     {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Sampling.tvDist",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.prob",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Contrib.UniformSubGaussianErrors.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Targets.T003_HoeffdingLemma.target._proof_1",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.expect",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.SubGaussian",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.weight",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.support",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Contrib.HoeffdingFinite.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.prob.congr_simp",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.subGaussian_tail_bound",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.union_bound_finset",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.UniformBoundedHoeffding.main",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.sum_eq_one",
+      "edge_type": "compose"
+    },
+    {
       "from": "SlopMath.Contrib.UniformSubGaussianErrors.main",
       "to": "SlopMath.Roots.Sampling.tvDist",
       "edge_type": "compose"
@@ -1473,6 +1728,26 @@
     {
       "from": "SlopMath.Contrib.UniformSubGaussianErrors.main",
       "to": "SlopMath.Roots.Concentration.FiniteDist.sum_eq_one",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Roots.Concentration.FiniteDist.expect.eq_1",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.expect",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Roots.Concentration.FiniteDist.expect.eq_1",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.weight",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Roots.Concentration.FiniteDist.expect.eq_1",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.support",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Roots.Concentration.FiniteDist.expect.eq_1",
+      "to": "SlopMath.Roots.Concentration.FiniteDist",
       "edge_type": "compose"
     },
     {

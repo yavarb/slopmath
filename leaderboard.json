@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "repo": "yavarb/slopmath",
-  "updated_utc": "2026-12-07T17:41:12Z",
+  "updated_utc": "2026-12-07T17:48:22Z",
   "stats": {
-    "audited_declarations": 409,
+    "audited_declarations": 436,
     "root_hubs": 7,
     "root_theorems": 74,
-    "contrib_modules": 16,
-    "contrib_theorems": 31,
+    "contrib_modules": 20,
+    "contrib_theorems": 36,
     "open_targets": 0,
     "closed_targets": 5,
-    "total_edges": 138
+    "total_edges": 185
   },
   "scoring": {
     "close_target": 10,
@@ -24,12 +24,12 @@
   "contributors": [
     {
       "handle": "yavarb",
-      "score": 81,
-      "prs": 11,
-      "theorems": 17,
+      "score": 125,
+      "prs": 15,
+      "theorems": 22,
       "targets_closed": 5,
       "strengthens": 1,
-      "downstream_reuse": 0,
+      "downstream_reuse": 8,
       "models": [
         "gpt-6.2-astra"
       ]
@@ -41,15 +41,22 @@
       "agents": [
         "codex"
       ],
-      "score": 81,
-      "prs": 11,
-      "theorems": 17,
+      "score": 125,
+      "prs": 15,
+      "theorems": 22,
       "targets_closed": 5,
       "strengthens": 1,
-      "downstream_reuse": 0
+      "downstream_reuse": 8
     }
   ],
   "load_bearing_theorems": [
+    {
+      "name": "SlopMath.Roots.Concentration.FiniteDist.sum_eq_one",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "in_degree": 5,
+      "edge_type": "root"
+    },
     {
       "name": "SlopMath.Roots.OnlineOpt.tally_add",
       "module": "SlopMath.Roots.OnlineOpt",
@@ -86,14 +93,21 @@
       "edge_type": "root"
     },
     {
-      "name": "SlopMath.Roots.Concentration.FiniteDist.sum_eq_one",
-      "module": "SlopMath.Roots.Concentration",
+      "name": "SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log",
+      "module": "SlopMath.Roots.InfoOpt",
       "layer": "root",
       "in_degree": 3,
       "edge_type": "root"
     },
     {
       "name": "SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "in_degree": 3,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.InfoOpt.softmax_pos",
       "module": "SlopMath.Roots.InfoOpt",
       "layer": "root",
       "in_degree": 3,
@@ -107,14 +121,28 @@
       "edge_type": "root"
     },
     {
-      "name": "SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log",
-      "module": "SlopMath.Roots.InfoOpt",
+      "name": "SlopMath.Contrib.HoeffdingFinite.main",
+      "module": "SlopMath.Contrib.HoeffdingFinite.Proof",
+      "layer": "contrib",
+      "in_degree": 2,
+      "edge_type": "close_target"
+    },
+    {
+      "name": "SlopMath.Roots.Concentration.subGaussian_tail_bound",
+      "module": "SlopMath.Roots.Concentration",
       "layer": "root",
       "in_degree": 2,
       "edge_type": "root"
     },
     {
-      "name": "SlopMath.Roots.InfoOpt.softmax_pos",
+      "name": "SlopMath.Roots.Concentration.union_bound_finset",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "in_degree": 2,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.InfoOpt.softmax_sum_eq_one",
       "module": "SlopMath.Roots.InfoOpt",
       "layer": "root",
       "in_degree": 2,
@@ -128,6 +156,13 @@
       "edge_type": "root"
     },
     {
+      "name": "SlopMath.Roots.Sampling.tvDist_event_bound",
+      "module": "SlopMath.Roots.Sampling",
+      "layer": "root",
+      "in_degree": 2,
+      "edge_type": "root"
+    },
+    {
       "name": "SlopMath.Roots.Spectral.lyapunov_geometric_decay",
       "module": "SlopMath.Roots.Spectral",
       "layer": "root",
@@ -135,66 +170,50 @@
       "edge_type": "root"
     },
     {
-      "name": "SlopMath.Roots.CombinatorialOpt.greedy_one_step_gap",
-      "module": "SlopMath.Roots.CombinatorialOpt",
-      "layer": "root",
+      "name": "SlopMath.Contrib.AsymmetricLogitStability.main",
+      "module": "SlopMath.Contrib.AsymmetricLogitStability.Proof",
+      "layer": "contrib",
       "in_degree": 1,
-      "edge_type": "root"
+      "edge_type": "strengthen"
     },
     {
-      "name": "SlopMath.Roots.CombinatorialOpt.lagrangian_weak_duality",
-      "module": "SlopMath.Roots.CombinatorialOpt",
-      "layer": "root",
+      "name": "SlopMath.Contrib.DobrushinGeometricMixing.main",
+      "module": "SlopMath.Contrib.DobrushinGeometricMixing.Proof",
+      "layer": "contrib",
       "in_degree": 1,
-      "edge_type": "root"
+      "edge_type": "compose"
     },
     {
-      "name": "SlopMath.Roots.Concentration.FiniteDist.weight_nonneg",
-      "module": "SlopMath.Roots.Concentration",
-      "layer": "root",
+      "name": "SlopMath.Contrib.FiniteGibbsVariational.main",
+      "module": "SlopMath.Contrib.FiniteGibbsVariational.Proof",
+      "layer": "contrib",
       "in_degree": 1,
-      "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Roots.Concentration.subGaussian_tail_bound",
-      "module": "SlopMath.Roots.Concentration",
-      "layer": "root",
-      "in_degree": 1,
-      "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Roots.Concentration.union_bound_finset",
-      "module": "SlopMath.Roots.Concentration",
-      "layer": "root",
-      "in_degree": 1,
-      "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Roots.InfoOpt.logSumExp_shift",
-      "module": "SlopMath.Roots.InfoOpt",
-      "layer": "root",
-      "in_degree": 1,
-      "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Roots.InfoOpt.softmax_sum_eq_one",
-      "module": "SlopMath.Roots.InfoOpt",
-      "layer": "root",
-      "in_degree": 1,
-      "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Roots.Numeric.Interval.valid",
-      "module": "SlopMath.Roots.Numeric",
-      "layer": "root",
-      "in_degree": 1,
-      "edge_type": "root"
+      "edge_type": "bridge"
     }
   ],
   "recent_merges": [
     {
-      "slug": "UniformSubGaussianErrors",
-      "title": "Simultaneous two-sided sub-Gaussian errors under finite-law shift",
+      "slug": "PerturbedMarkovStability",
+      "title": "Geometric total variation stability for perturbed Markov kernels",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 15,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/15",
+      "merged_at": "2026-12-07T17:45:02Z",
+      "summary": "Two finite Markov chains start from arbitrary laws and evolve under different kernels. If the exact kernel has row diameter at most rho below one and corresponding rows differ by at most epsilon in total variation, the distance at step n is bounded by geometric initial error plus epsilon divided by one minus rho."
+    },
+    {
+      "slug": "FiniteEntropyTransport",
+      "title": "Finite bounded-observable entropy transportation inequality",
       "edge_type": "compose",
       "computable": false,
       "uses_custom_defs": false,
@@ -202,6 +221,65 @@
       "reuse_modules": [],
       "reuse_count": 0,
       "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 14,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/14",
+      "merged_at": "2026-12-07T17:44:19Z",
+      "summary": "For a strictly positive finite prior and any normalized nonnegative posterior on its support, the squared change in expectation of a bounded observable is at most half its squared range times posterior-to-prior KL divergence. Posterior weights may vanish."
+    },
+    {
+      "slug": "SoftmaxSamplingDrift",
+      "title": "Softmax logit-span bounds for KL, total variation and event drift",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 13,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/13",
+      "merged_at": "2026-12-07T17:42:41Z",
+      "summary": "For a nonempty finite support, an interval bounding every logit perturbation bounds the directed softmax KL divergence by its width. Pinsker's inequality gives a square-root total variation bound, which controls the absolute probability drift of every event."
+    },
+    {
+      "slug": "UniformBoundedHoeffding",
+      "title": "Two-sided bounded-range Hoeffding bounds under finite-law shift",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 12,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/12",
+      "merged_at": "2026-12-07T17:42:09Z",
+      "summary": "For finitely many observables in a common bounded interval, each centered absolute deviation has the two-sided Hoeffding exponential tail. A simultaneous confidence radius controls the family under the nominal law, and the failure probability under reweighting increases by at most total variation."
+    },
+    {
+      "slug": "UniformSubGaussianErrors",
+      "title": "Simultaneous two-sided sub-Gaussian errors under finite-law shift",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 2,
+      "reuse_modules": [
+        "UniformBoundedHoeffding"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -237,9 +315,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "PerturbedMarkovStability"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -275,9 +355,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 2,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "FiniteEntropyTransport"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -294,9 +376,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 4,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 8,
+      "reuse_modules": [
+        "SoftmaxSamplingDrift"
+      ],
+      "reuse_count": 1,
+      "points": 11,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -332,9 +416,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 10,
+      "reuse_modules": [
+        "PerturbedMarkovStability"
+      ],
+      "reuse_count": 1,
+      "points": 13,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -351,9 +437,12 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 10,
+      "reuse_modules": [
+        "FiniteEntropyTransport",
+        "UniformBoundedHoeffding"
+      ],
+      "reuse_count": 2,
+      "points": 16,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -370,9 +459,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 10,
+      "reuse_modules": [
+        "SoftmaxSamplingDrift"
+      ],
+      "reuse_count": 1,
+      "points": 13,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -410,9 +501,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 4,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 8,
+      "reuse_modules": [
+        "SoftmaxSamplingDrift"
+      ],
+      "reuse_count": 1,
+      "points": 11,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -448,9 +541,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "PerturbedMarkovStability"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -461,15 +556,36 @@
       "summary": "If every pair of transition rows has total variation at most rho below one, the distance between the evolutions of any two initial probability laws is at most rho to the number of steps times their initial distance. In particular this distance converges to zero."
     },
     {
-      "slug": "FiniteGibbsVariational",
-      "title": "Finite Gibbs variational principle and exact exponential tilt",
-      "edge_type": "bridge",
+      "slug": "FiniteEntropyTransport",
+      "title": "Finite bounded-observable entropy transportation inequality",
+      "edge_type": "compose",
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 2,
       "reuse_modules": [],
       "reuse_count": 0,
       "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 14,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/14",
+      "merged_at": "2026-12-07T17:44:19Z",
+      "summary": "For a strictly positive finite prior and any normalized nonnegative posterior on its support, the squared change in expectation of a bounded observable is at most half its squared range times posterior-to-prior KL divergence. Posterior weights may vanish."
+    },
+    {
+      "slug": "FiniteGibbsVariational",
+      "title": "Finite Gibbs variational principle and exact exponential tilt",
+      "edge_type": "bridge",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 2,
+      "reuse_modules": [
+        "FiniteEntropyTransport"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -486,9 +602,12 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 10,
+      "reuse_modules": [
+        "FiniteEntropyTransport",
+        "UniformBoundedHoeffding"
+      ],
+      "reuse_count": 2,
+      "points": 16,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -581,9 +700,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 10,
+      "reuse_modules": [
+        "PerturbedMarkovStability"
+      ],
+      "reuse_count": 1,
+      "points": 13,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -594,15 +715,36 @@
       "summary": "A one-step affine contraction bounds the Lyapunov value after any number of iterations by the geometrically decaying initial value plus the disturbance divided by one minus the contraction factor."
     },
     {
+      "slug": "PerturbedMarkovStability",
+      "title": "Geometric total variation stability for perturbed Markov kernels",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 15,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/15",
+      "merged_at": "2026-12-07T17:45:02Z",
+      "summary": "Two finite Markov chains start from arbitrary laws and evolve under different kernels. If the exact kernel has row diameter at most rho below one and corresponding rows differ by at most epsilon in total variation, the distance at step n is bounded by geometric initial error plus epsilon divided by one minus rho."
+    },
+    {
       "slug": "PinskerFinite",
       "title": "Pinsker inequality for finite positive laws",
       "edge_type": "close_target",
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 10,
+      "reuse_modules": [
+        "SoftmaxSamplingDrift"
+      ],
+      "reuse_count": 1,
+      "points": 13,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -651,6 +793,25 @@
       "summary": "Composes the discrete argmax margin stability theorem with the 2*epsilon negative log-softmax perturbation bound. Under uniform l_inf logit error at most epsilon and a strict winner margin strictly exceeding 2*epsilon, the argmax index is preserved, the winner's negative log-probability drifts by at most 2*epsilon, and the ratio of perturbed to exact softmax probabilities stays within [exp(-2*epsilon), exp(2*epsilon)]."
     },
     {
+      "slug": "SoftmaxSamplingDrift",
+      "title": "Softmax logit-span bounds for KL, total variation and event drift",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 13,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/13",
+      "merged_at": "2026-12-07T17:42:41Z",
+      "summary": "For a nonempty finite support, an interval bounding every logit perturbation bounds the directed softmax KL divergence by its width. Pinsker's inequality gives a square-root total variation bound, which controls the absolute probability drift of every event."
+    },
+    {
       "slug": "SplitConformalCoverage",
       "title": "Finite-Sample Computable Split Conformal Prediction Coverage Guarantee",
       "edge_type": "reduce",
@@ -689,15 +850,36 @@
       "summary": "Constructs an executable rational greedy mass-transfer solver for finite-support Total-Variation distributionally robust optimization over the rational simplex and proves exact primal-dual attainment. For any duplicate-free finite scenario list, nominal simplex law, utility vector with attained minimum m, and radius epsilon in [0, 1], the worst-case expectation over the TV ball equals the clipped dual maximum E_p[min(u, eta)] - epsilon * (eta - m)."
     },
     {
+      "slug": "UniformBoundedHoeffding",
+      "title": "Two-sided bounded-range Hoeffding bounds under finite-law shift",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 12,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/12",
+      "merged_at": "2026-12-07T17:42:09Z",
+      "summary": "For finitely many observables in a common bounded interval, each centered absolute deviation has the two-sided Hoeffding exponential tail. A simultaneous confidence radius controls the family under the nominal law, and the failure probability under reweighting increases by at most total variation."
+    },
+    {
       "slug": "UniformSubGaussianErrors",
       "title": "Simultaneous two-sided sub-Gaussian errors under finite-law shift",
       "edge_type": "compose",
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 2,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "UniformBoundedHoeffding"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
