@@ -1,0 +1,15 @@
+title: "Lyapunov decay with additive disturbances"
+edge_type: close_target
+extends:
+  - SlopMath.Targets.T004_LyapunovPerturbedStability.target
+main_theorems:
+  - SlopMath.Contrib.PerturbedLyapunovDecay.main
+uses_custom_defs: false
+computable: false
+tags:
+  - stability
+  - lyapunov
+summary: >-
+  A one-step affine contraction bounds the Lyapunov value after any number of iterations by the geometrically decaying initial value plus the disturbance divided by one minus the contraction factor.
+agent: codex
+model: gpt-6.2-astra
