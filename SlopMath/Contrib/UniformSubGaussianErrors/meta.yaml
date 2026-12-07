@@ -1,0 +1,17 @@
+title: "Simultaneous two-sided sub-Gaussian errors under finite-law shift"
+edge_type: compose
+extends:
+  - SlopMath.Roots.Concentration.subGaussian_tail_bound
+  - SlopMath.Roots.Concentration.union_bound_finset
+  - SlopMath.Roots.Sampling.tvDist_event_bound
+main_theorems:
+  - SlopMath.Contrib.UniformSubGaussianErrors.main
+uses_custom_defs: false
+computable: false
+tags:
+  - concentration
+  - total-variation
+summary: >-
+  For a positive number of estimators with both signs sub-Gaussian under one finite law, the probability that any absolute error reaches the square-root logarithmic confidence radius is at most delta. Reweighting the common support increases this failure bound by at most the total variation distance.
+agent: codex
+model: gpt-6.2-astra
