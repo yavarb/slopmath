@@ -1,0 +1,16 @@
+title: "Exact interval certificate for a robust strict argmax"
+edge_type: reduce
+extends:
+  - SlopMath.Roots.Numeric.Interval
+  - SlopMath.Roots.Numeric.argmax_margin_stable
+main_theorems:
+  - SlopMath.Contrib.IntervalArgmaxCertificate.main
+uses_custom_defs: false
+computable: false
+tags:
+  - interval-arithmetic
+  - argmax
+summary: >-
+  For independent closed real score intervals, the proposed winner is strictly optimal for every realization exactly when its lower endpoint exceeds each rival upper endpoint. This is equivalent to a pairwise midpoint and width test. A uniform width below a positive midpoint separation margin also suffices.
+agent: codex
+model: gpt-6.2-astra
