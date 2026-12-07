@@ -1,0 +1,16 @@
+title: "Rowwise perturbation radii for strict diagonal dominance"
+edge_type: compose
+extends:
+  - SlopMath.Roots.Spectral.diag_dominant_kernel_trivial
+  - SlopMath.Roots.Numeric.abs_sum_sub_le
+main_theorems:
+  - SlopMath.Contrib.RobustDiagonalDominance.main
+uses_custom_defs: false
+computable: false
+tags:
+  - linear-algebra
+  - perturbation
+summary: >-
+  For a nonempty finite square matrix, divide each row’s strict diagonal-dominance surplus by the matrix dimension. Entrywise perturbations bounded by row budgets below these radii preserve strict diagonal dominance and give the perturbed matrix trivial kernel.
+agent: codex
+model: gpt-6.2-astra
