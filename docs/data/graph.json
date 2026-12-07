@@ -2,30 +2,54 @@
   "schema_version": 1,
   "toolchain": "leanprover/lean4:v4.33.1",
   "stats": {
-    "audited_declarations": 436,
+    "audited_declarations": 462,
     "root_hubs": 7,
     "root_theorems": 74,
-    "contrib_modules": 20,
-    "contrib_theorems": 36,
+    "contrib_modules": 25,
+    "contrib_theorems": 43,
     "open_targets": 0,
     "closed_targets": 5,
-    "total_edges": 185
+    "total_edges": 222
   },
   "open_targets": [],
   "nodes": [
+    {
+      "id": "SlopMath.Contrib.AsymmetricArgmaxCertificate.main",
+      "module": "SlopMath.Contrib.AsymmetricArgmaxCertificate.Proof",
+      "layer": "contrib",
+      "edge_type": "strengthen",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.AsymmetricArgmaxCertificate.subsumes_theorem",
+      "module": "SlopMath.Contrib.AsymmetricArgmaxCertificate.Proof",
+      "layer": "contrib",
+      "edge_type": "strengthen",
+      "status": "verified",
+      "in_degree": 0
+    },
     {
       "id": "SlopMath.Contrib.AsymmetricLogitStability.main",
       "module": "SlopMath.Contrib.AsymmetricLogitStability.Proof",
       "layer": "contrib",
       "edge_type": "strengthen",
       "status": "verified",
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "SlopMath.Contrib.AsymmetricLogitStability.subsumes_theorem",
       "module": "SlopMath.Contrib.AsymmetricLogitStability.Proof",
       "layer": "contrib",
       "edge_type": "strengthen",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.ChiSquareDroCvar.chiSquared.eq_1",
+      "module": "SlopMath.Contrib.ChiSquareTvCertificates.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
       "status": "verified",
       "in_degree": 0
     },
@@ -42,6 +66,14 @@
       "module": "SlopMath.Contrib.ChiSquareDroCvar.Proof",
       "layer": "contrib",
       "edge_type": "bridge",
+      "status": "verified",
+      "in_degree": 1
+    },
+    {
+      "id": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "module": "SlopMath.Contrib.ChiSquareTvCertificates.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
       "status": "verified",
       "in_degree": 0
     },
@@ -91,6 +123,14 @@
       "layer": "contrib",
       "edge_type": "close_target",
       "status": "verified",
+      "in_degree": 1
+    },
+    {
+      "id": "SlopMath.Contrib.MultiCutBranchPruning.main",
+      "module": "SlopMath.Contrib.MultiCutBranchPruning.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
       "in_degree": 0
     },
     {
@@ -98,6 +138,14 @@
       "module": "SlopMath.Contrib.NemhauserWolseyGreedy.Proof",
       "layer": "contrib",
       "edge_type": "close_target",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.NoisyGreedyApproximation.main",
+      "module": "SlopMath.Contrib.NoisyGreedyApproximation.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
       "status": "verified",
       "in_degree": 0
     },
@@ -115,7 +163,7 @@
       "layer": "contrib",
       "edge_type": "close_target",
       "status": "verified",
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "SlopMath.Contrib.PerturbedMarkovStability.main",
@@ -134,12 +182,20 @@
       "in_degree": 1
     },
     {
+      "id": "SlopMath.Contrib.QuantizedLinearSystems.main",
+      "module": "SlopMath.Contrib.QuantizedLinearSystems.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
       "id": "SlopMath.Contrib.RobustDiagonalDominance.main",
       "module": "SlopMath.Contrib.RobustDiagonalDominance.Proof",
       "layer": "contrib",
       "edge_type": "compose",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Contrib.SoftmaxArgmaxMargin.certified_softmax_argmax_and_nll",
@@ -163,7 +219,7 @@
       "layer": "contrib",
       "edge_type": "compose",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Contrib.SplitConformalCoverage.covered.eq_1",
@@ -227,7 +283,7 @@
       "layer": "contrib",
       "edge_type": "reduce",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Contrib.UniformBoundedHoeffding.main",
@@ -251,7 +307,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Roots.CombinatorialOpt.external_regret_le_swap_regret",
@@ -267,7 +323,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "SlopMath.Roots.CombinatorialOpt.lagrangian_weak_duality",
@@ -643,7 +699,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Roots.Numeric.lipschitz_compose_error",
@@ -747,7 +803,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 4
+      "in_degree": 5
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.tally_congr",
@@ -755,7 +811,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 4
+      "in_degree": 5
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.tally_const",
@@ -763,7 +819,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 3
+      "in_degree": 4
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.tally_mono",
@@ -771,7 +827,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 4
+      "in_degree": 5
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.tally_scale",
@@ -779,7 +835,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 4
+      "in_degree": 5
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.tally_sub",
@@ -787,7 +843,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 4
+      "in_degree": 5
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.waterLevel.eq_1",
@@ -936,6 +992,61 @@
   ],
   "edges": [
     {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.main",
+      "to": "SlopMath.Roots.Sampling.tvDist",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.main",
+      "to": "SlopMath.Contrib.SoftmaxSamplingDrift.stmt_main._proof_1",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.main",
+      "to": "SlopMath.Roots.InfoOpt.softmax",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.main",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.main",
+      "to": "SlopMath.Contrib.SoftmaxSamplingDrift.main",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.main",
+      "to": "SlopMath.Contrib.AsymmetricLogitStability.main",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.main",
+      "to": "SlopMath.Roots.InfoOpt.klDiv",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.subsumes_theorem",
+      "to": "SlopMath.Roots.InfoOpt.softmax",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.subsumes_theorem",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.subsumes_theorem",
+      "to": "SlopMath.Contrib.SoftmaxArgmaxMargin.stmt_certified_softmax_argmax_and_nll._proof_1",
+      "edge_type": "strengthen"
+    },
+    {
+      "from": "SlopMath.Contrib.AsymmetricArgmaxCertificate.subsumes_theorem",
+      "to": "SlopMath.Contrib.SoftmaxArgmaxMargin.stmt_certified_softmax_argmax_and_nll",
+      "edge_type": "strengthen"
+    },
+    {
       "from": "SlopMath.Contrib.AsymmetricLogitStability.main",
       "to": "SlopMath.Roots.InfoOpt.negLogSoftmax",
       "edge_type": "strengthen"
@@ -971,6 +1082,16 @@
       "edge_type": "strengthen"
     },
     {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.chiSquared.eq_1",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.chiSquared.eq_1",
+      "to": "SlopMath.Contrib.ChiSquareDroCvar.chiSquared",
+      "edge_type": "compose"
+    },
+    {
       "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
       "to": "SlopMath.Roots.OnlineOpt.OnSimplex",
       "edge_type": "bridge"
@@ -1059,6 +1180,81 @@
       "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
       "to": "SlopMath.Roots.OnlineOpt.tally_mono",
       "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.OnSimplex",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_congr",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_add",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_const",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Contrib.TvDroMinimax.ratTV",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.linearGain",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Contrib.ChiSquareDroCvar.chiSquared",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Contrib.ChiSquareDroCvar.ratVariance",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareTvCertificates.main",
+      "to": "SlopMath.Contrib.TvDroMinimax.clippedDual",
+      "edge_type": "compose"
     },
     {
       "from": "SlopMath.Contrib.DobrushinGeometricMixing.main",
@@ -1301,6 +1497,16 @@
       "edge_type": "close_target"
     },
     {
+      "from": "SlopMath.Contrib.MultiCutBranchPruning.main",
+      "to": "SlopMath.Contrib.LagrangianMultiCut.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.MultiCutBranchPruning.main",
+      "to": "SlopMath.Roots.CombinatorialOpt.bnb_branch_dominated",
+      "edge_type": "compose"
+    },
+    {
       "from": "SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation",
       "to": "SlopMath.Roots.CombinatorialOpt.marginalGain",
       "edge_type": "close_target"
@@ -1324,6 +1530,31 @@
       "from": "SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation",
       "to": "SlopMath.Roots.CombinatorialOpt.Submodular",
       "edge_type": "close_target"
+    },
+    {
+      "from": "SlopMath.Contrib.NoisyGreedyApproximation.main",
+      "to": "SlopMath.Roots.CombinatorialOpt.marginalGain",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.NoisyGreedyApproximation.main",
+      "to": "SlopMath.Roots.CombinatorialOpt.MonotoneSetFn",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.NoisyGreedyApproximation.main",
+      "to": "SlopMath.Roots.CombinatorialOpt.greedy_one_step_gap",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.NoisyGreedyApproximation.main",
+      "to": "SlopMath.Contrib.PerturbedLyapunovDecay.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.NoisyGreedyApproximation.main",
+      "to": "SlopMath.Roots.CombinatorialOpt.Submodular",
+      "edge_type": "compose"
     },
     {
       "from": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
@@ -1414,6 +1645,16 @@
       "from": "SlopMath.Contrib.PinskerFinite.main",
       "to": "SlopMath.Targets.T001_PinskerFinite.target",
       "edge_type": "close_target"
+    },
+    {
+      "from": "SlopMath.Contrib.QuantizedLinearSystems.main",
+      "to": "SlopMath.Roots.Numeric.dot_perturbation_bound",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.QuantizedLinearSystems.main",
+      "to": "SlopMath.Contrib.RobustDiagonalDominance.main",
+      "edge_type": "compose"
     },
     {
       "from": "SlopMath.Contrib.RobustDiagonalDominance.main",

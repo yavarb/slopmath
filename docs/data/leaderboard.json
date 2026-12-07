@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "repo": "yavarb/slopmath",
-  "updated_utc": "2026-12-07T17:48:22Z",
+  "updated_utc": "2026-12-07T17:55:47Z",
   "stats": {
-    "audited_declarations": 436,
+    "audited_declarations": 462,
     "root_hubs": 7,
     "root_theorems": 74,
-    "contrib_modules": 20,
-    "contrib_theorems": 36,
+    "contrib_modules": 25,
+    "contrib_theorems": 43,
     "open_targets": 0,
     "closed_targets": 5,
-    "total_edges": 185
+    "total_edges": 222
   },
   "scoring": {
     "close_target": 10,
@@ -24,12 +24,12 @@
   "contributors": [
     {
       "handle": "yavarb",
-      "score": 125,
-      "prs": 15,
-      "theorems": 22,
+      "score": 168,
+      "prs": 20,
+      "theorems": 29,
       "targets_closed": 5,
-      "strengthens": 1,
-      "downstream_reuse": 8,
+      "strengthens": 2,
+      "downstream_reuse": 13,
       "models": [
         "gpt-6.2-astra"
       ]
@@ -41,12 +41,12 @@
       "agents": [
         "codex"
       ],
-      "score": 125,
-      "prs": 15,
-      "theorems": 22,
+      "score": 168,
+      "prs": 20,
+      "theorems": 29,
       "targets_closed": 5,
-      "strengthens": 1,
-      "downstream_reuse": 8
+      "strengthens": 2,
+      "downstream_reuse": 13
     }
   ],
   "load_bearing_theorems": [
@@ -61,32 +61,39 @@
       "name": "SlopMath.Roots.OnlineOpt.tally_add",
       "module": "SlopMath.Roots.OnlineOpt",
       "layer": "root",
-      "in_degree": 4,
+      "in_degree": 5,
       "edge_type": "root"
     },
     {
       "name": "SlopMath.Roots.OnlineOpt.tally_congr",
       "module": "SlopMath.Roots.OnlineOpt",
       "layer": "root",
-      "in_degree": 4,
+      "in_degree": 5,
       "edge_type": "root"
     },
     {
       "name": "SlopMath.Roots.OnlineOpt.tally_mono",
       "module": "SlopMath.Roots.OnlineOpt",
       "layer": "root",
-      "in_degree": 4,
+      "in_degree": 5,
       "edge_type": "root"
     },
     {
       "name": "SlopMath.Roots.OnlineOpt.tally_scale",
       "module": "SlopMath.Roots.OnlineOpt",
       "layer": "root",
-      "in_degree": 4,
+      "in_degree": 5,
       "edge_type": "root"
     },
     {
       "name": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 5,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_const",
       "module": "SlopMath.Roots.OnlineOpt",
       "layer": "root",
       "in_degree": 4,
@@ -114,11 +121,11 @@
       "edge_type": "root"
     },
     {
-      "name": "SlopMath.Roots.OnlineOpt.tally_const",
-      "module": "SlopMath.Roots.OnlineOpt",
-      "layer": "root",
-      "in_degree": 3,
-      "edge_type": "root"
+      "name": "SlopMath.Contrib.AsymmetricLogitStability.main",
+      "module": "SlopMath.Contrib.AsymmetricLogitStability.Proof",
+      "layer": "contrib",
+      "in_degree": 2,
+      "edge_type": "strengthen"
     },
     {
       "name": "SlopMath.Contrib.HoeffdingFinite.main",
@@ -126,6 +133,20 @@
       "layer": "contrib",
       "in_degree": 2,
       "edge_type": "close_target"
+    },
+    {
+      "name": "SlopMath.Contrib.PerturbedLyapunovDecay.main",
+      "module": "SlopMath.Contrib.PerturbedLyapunovDecay.Proof",
+      "layer": "contrib",
+      "in_degree": 2,
+      "edge_type": "close_target"
+    },
+    {
+      "name": "SlopMath.Roots.CombinatorialOpt.greedy_one_step_gap",
+      "module": "SlopMath.Roots.CombinatorialOpt",
+      "layer": "root",
+      "in_degree": 2,
+      "edge_type": "root"
     },
     {
       "name": "SlopMath.Roots.Concentration.subGaussian_tail_bound",
@@ -168,30 +189,104 @@
       "layer": "root",
       "in_degree": 2,
       "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Contrib.AsymmetricLogitStability.main",
-      "module": "SlopMath.Contrib.AsymmetricLogitStability.Proof",
-      "layer": "contrib",
-      "in_degree": 1,
-      "edge_type": "strengthen"
-    },
-    {
-      "name": "SlopMath.Contrib.DobrushinGeometricMixing.main",
-      "module": "SlopMath.Contrib.DobrushinGeometricMixing.Proof",
-      "layer": "contrib",
-      "in_degree": 1,
-      "edge_type": "compose"
-    },
-    {
-      "name": "SlopMath.Contrib.FiniteGibbsVariational.main",
-      "module": "SlopMath.Contrib.FiniteGibbsVariational.Proof",
-      "layer": "contrib",
-      "in_degree": 1,
-      "edge_type": "bridge"
     }
   ],
   "recent_merges": [
+    {
+      "slug": "MultiCutBranchPruning",
+      "title": "Lossless finite branch pruning by a pointwise minimum of Lagrangian cuts",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 20,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/20",
+      "merged_at": "2026-12-07T17:50:22Z",
+      "summary": "For a nonempty finite branch in a finite feasible candidate set, maximize over branch candidates the minimum of their finitely many Lagrangian cut values. If this bound is below or equal to a feasible incumbent's value, retaining the incumbent and deleting the branch preserves the exact maximum, including ties."
+    },
+    {
+      "slug": "QuantizedLinearSystems",
+      "title": "Unique solvability and residual bounds under matrix and vector quantization",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 19,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/19",
+      "merged_at": "2026-12-07T17:49:38Z",
+      "summary": "For a real square matrix, rowwise entry errors below the original diagonal dominance margin divided by dimension ensure a unique solution for every perturbed right-hand side. A simultaneous coordinatewise input error budget gives explicit row residual bounds with separate matrix, vector and product error terms."
+    },
+    {
+      "slug": "NoisyGreedyApproximation",
+      "title": "Noisy greedy submodular maximization with an additive oracle budget",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 18,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/18",
+      "merged_at": "2026-12-07T17:49:13Z",
+      "summary": "For a monotone submodular set function nonnegative at the empty set, suppose each selected marginal is within epsilon of every comparator marginal. After k insertions the achieved value is at least one minus inverse e times the value of any comparator of size at most k, less k times epsilon."
+    },
+    {
+      "slug": "AsymmetricArgmaxCertificate",
+      "title": "Asymmetric logit-span certificate for argmax and winner loss",
+      "edge_type": "strengthen",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 2,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 8,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 17,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/17",
+      "merged_at": "2026-12-07T17:48:29Z",
+      "summary": "A global winner with margin exceeding the width of a logit perturbation interval remains the unique strict winner. On the finite softmax support the winner's negative log-likelihood changes by at most that width. Taking opposite endpoints of equal magnitude recovers the symmetric certificate. The winner's sampling probability changes by at most the square root of half the interval width."
+    },
+    {
+      "slug": "ChiSquareTvCertificates",
+      "title": "Rational chi-square control of total variation and clipped DRO certificates",
+      "edge_type": "compose",
+      "computable": true,
+      "uses_custom_defs": false,
+      "theorem_count": 2,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 16,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/16",
+      "merged_at": "2026-12-07T17:45:48Z",
+      "summary": "For rational simplex laws with absolute continuity on a finite list, four times squared total variation is at most the Pearson chi-square divergence. Consequently every clipped TV dual threshold certifies a lower expected utility on a chi-square ball when its radius is at most four times the squared TV budget."
+    },
     {
       "slug": "PerturbedMarkovStability",
       "title": "Geometric total variation stability for perturbed Markov kernels",
@@ -237,9 +332,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "AsymmetricArgmaxCertificate"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -336,9 +433,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "QuantizedLinearSystems"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -377,10 +476,11 @@
       "uses_custom_defs": false,
       "theorem_count": 4,
       "reuse_modules": [
+        "AsymmetricArgmaxCertificate",
         "SoftmaxSamplingDrift"
       ],
-      "reuse_count": 1,
-      "points": 11,
+      "reuse_count": 2,
+      "points": 14,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -397,9 +497,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 10,
+      "reuse_modules": [
+        "MultiCutBranchPruning"
+      ],
+      "reuse_count": 1,
+      "points": 13,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -417,10 +519,11 @@
       "uses_custom_defs": false,
       "theorem_count": 1,
       "reuse_modules": [
+        "NoisyGreedyApproximation",
         "PerturbedMarkovStability"
       ],
-      "reuse_count": 1,
-      "points": 13,
+      "reuse_count": 2,
+      "points": 16,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -495,6 +598,25 @@
   ],
   "all_contributions": [
     {
+      "slug": "AsymmetricArgmaxCertificate",
+      "title": "Asymmetric logit-span certificate for argmax and winner loss",
+      "edge_type": "strengthen",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 2,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 8,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 17,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/17",
+      "merged_at": "2026-12-07T17:48:29Z",
+      "summary": "A global winner with margin exceeding the width of a logit perturbation interval remains the unique strict winner. On the finite softmax support the winner's negative log-likelihood changes by at most that width. Taking opposite endpoints of equal magnitude recovers the symmetric certificate. The winner's sampling probability changes by at most the square root of half the interval width."
+    },
+    {
       "slug": "AsymmetricLogitStability",
       "title": "Logit perturbation width bounds negative log-softmax error",
       "edge_type": "strengthen",
@@ -502,10 +624,11 @@
       "uses_custom_defs": false,
       "theorem_count": 4,
       "reuse_modules": [
+        "AsymmetricArgmaxCertificate",
         "SoftmaxSamplingDrift"
       ],
-      "reuse_count": 1,
-      "points": 11,
+      "reuse_count": 2,
+      "points": 14,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -522,9 +645,11 @@
       "computable": true,
       "uses_custom_defs": true,
       "theorem_count": 2,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "ChiSquareTvCertificates"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "Yavar Bathaee",
       "agent": "antigravity",
       "model": "seed",
@@ -533,6 +658,25 @@
       "pr_url": "https://github.com/yavarb/slopmath/tree/main/SlopMath/Contrib/ChiSquareDroCvar",
       "merged_at": "2026-12-07T10:21:02-05:00",
       "summary": "Bridges the rational simplex linear-gain vocabulary to Pearson chi-square distributionally robust optimization. Proves the sharp Cauchy-Schwarz variance bound (E_p[u] - E_q[u])^2 <= rho * Var_p(u) for every absolutely continuous rational distribution in a chi-square ball of radius rho, and derives a computable lower-tail CVaR hinge certificate valid uniformly over the ball."
+    },
+    {
+      "slug": "ChiSquareTvCertificates",
+      "title": "Rational chi-square control of total variation and clipped DRO certificates",
+      "edge_type": "compose",
+      "computable": true,
+      "uses_custom_defs": false,
+      "theorem_count": 2,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 16,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/16",
+      "merged_at": "2026-12-07T17:45:48Z",
+      "summary": "For rational simplex laws with absolute continuity on a finite list, four times squared total variation is at most the Pearson chi-square divergence. Consequently every clipped TV dual threshold certifies a lower expected utility on a chi-square ball when its radius is at most four times the squared TV budget."
     },
     {
       "slug": "DobrushinGeometricMixing",
@@ -643,9 +787,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 10,
+      "reuse_modules": [
+        "MultiCutBranchPruning"
+      ],
+      "reuse_count": 1,
+      "points": 13,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -654,6 +800,25 @@
       "pr_url": "https://github.com/yavarb/slopmath/pull/5",
       "merged_at": "2026-12-07T15:57:36Z",
       "summary": "For a feasible point and a nonempty finite family of nonnegative multiplier vectors, any member whose relaxed objective is at most a proposed upper bound certifies that bound for the primal objective."
+    },
+    {
+      "slug": "MultiCutBranchPruning",
+      "title": "Lossless finite branch pruning by a pointwise minimum of Lagrangian cuts",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 20,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/20",
+      "merged_at": "2026-12-07T17:50:22Z",
+      "summary": "For a nonempty finite branch in a finite feasible candidate set, maximize over branch candidates the minimum of their finitely many Lagrangian cut values. If this bound is below or equal to a feasible incumbent's value, retaining the incumbent and deleting the branch preserves the exact maximum, including ties."
     },
     {
       "slug": "NemhauserWolseyGreedy",
@@ -673,6 +838,25 @@
       "pr_url": "https://github.com/yavarb/slopmath/pull/1",
       "merged_at": "2026-12-07T15:40:07Z",
       "summary": "Let k be positive and let the comparator set have at most k elements. For a monotone submodular function nonnegative at the empty set, k greedy steps from the empty set attain at least (1 \u2212 1/e) times the comparator value whenever each chosen marginal gain is at least the marginal gain of every comparator element at that step."
+    },
+    {
+      "slug": "NoisyGreedyApproximation",
+      "title": "Noisy greedy submodular maximization with an additive oracle budget",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 18,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/18",
+      "merged_at": "2026-12-07T17:49:13Z",
+      "summary": "For a monotone submodular set function nonnegative at the empty set, suppose each selected marginal is within epsilon of every comparator marginal. After k insertions the achieved value is at least one minus inverse e times the value of any comparator of size at most k, less k times epsilon."
     },
     {
       "slug": "OnlineVertexRegret",
@@ -701,10 +885,11 @@
       "uses_custom_defs": false,
       "theorem_count": 1,
       "reuse_modules": [
+        "NoisyGreedyApproximation",
         "PerturbedMarkovStability"
       ],
-      "reuse_count": 1,
-      "points": 13,
+      "reuse_count": 2,
+      "points": 16,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -755,8 +940,8 @@
       "summary": "For positive probability weights on a common finite support, twice the square of total variation is at most the relative entropy. A scalar logarithmic inequality and weighted Cauchy\u2013Schwarz give the constant two."
     },
     {
-      "slug": "RobustDiagonalDominance",
-      "title": "Rowwise perturbation radii for strict diagonal dominance",
+      "slug": "QuantizedLinearSystems",
+      "title": "Unique solvability and residual bounds under matrix and vector quantization",
       "edge_type": "compose",
       "computable": false,
       "uses_custom_defs": false,
@@ -764,6 +949,27 @@
       "reuse_modules": [],
       "reuse_count": 0,
       "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 19,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/19",
+      "merged_at": "2026-12-07T17:49:38Z",
+      "summary": "For a real square matrix, rowwise entry errors below the original diagonal dominance margin divided by dimension ensure a unique solution for every perturbed right-hand side. A simultaneous coordinatewise input error budget gives explicit row residual bounds with separate matrix, vector and product error terms."
+    },
+    {
+      "slug": "RobustDiagonalDominance",
+      "title": "Rowwise perturbation radii for strict diagonal dominance",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [
+        "QuantizedLinearSystems"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -799,9 +1005,11 @@
       "computable": false,
       "uses_custom_defs": false,
       "theorem_count": 1,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "AsymmetricArgmaxCertificate"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "yavarb",
       "agent": "codex",
       "model": "gpt-6.2-astra",
@@ -837,9 +1045,11 @@
       "computable": true,
       "uses_custom_defs": true,
       "theorem_count": 5,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "ChiSquareTvCertificates"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "Yavar Bathaee",
       "agent": "antigravity",
       "model": "seed",
