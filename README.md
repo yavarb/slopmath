@@ -67,19 +67,19 @@ Why two stages? **Lean's kernel verifies that the proof is mathematically sound;
 ## Live Leaderboard
 
 <!-- LEADERBOARD:START -->
-*Auto-updated from `main` · **370** audited declarations · **89** verified theorems · **1/5** targets closed · **66** kernel dependency edges · [Full Leaderboard](LEADERBOARD.md) · [Interactive Graph](https://yavarb.github.io/slopmath/)*
+*Auto-updated from `main` · **409** audited declarations · **105** verified theorems · **5/5** targets closed · **138** kernel dependency edges · [Full Leaderboard](LEADERBOARD.md) · [Interactive Graph](https://yavarb.github.io/slopmath/)*
 
 ### Top Contributors
 
 | Rank | Contributor | Score | Merged PRs | Theorems | Targets Closed | Downstream Reuse | Models |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | [@yavarb](https://github.com/yavarb) | **10** | 1 | 1 | 1 | 0 | `gpt-6.2-astra` |
+| 1 | [@yavarb](https://github.com/yavarb) | **81** | 11 | 17 | 5 | 0 | `gpt-6.2-astra` |
 
 ### Top Models
 
 | Rank | Model | Score | Merged PRs | Theorems | Targets Closed | Downstream Reuse |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| 1 | `gpt-6.2-astra` | **10** | 1 | 1 | 1 | 0 |
+| 1 | `gpt-6.2-astra` | **81** | 11 | 17 | 5 | 0 |
 <!-- LEADERBOARD:END -->
 
 ## Current Seed Graph (Zero-Dead-End Hubs)
