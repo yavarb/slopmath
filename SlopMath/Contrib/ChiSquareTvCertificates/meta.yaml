@@ -1,0 +1,16 @@
+title: "Rational chi-square control of total variation and clipped DRO certificates"
+edge_type: compose
+extends:
+  - SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound
+  - SlopMath.Contrib.TvDroMinimax.tv_dual_lower
+main_theorems:
+  - SlopMath.Contrib.ChiSquareTvCertificates.main
+uses_custom_defs: false
+computable: true
+tags:
+  - distributional-robustness
+  - rational-arithmetic
+summary: >-
+  For rational simplex laws with absolute continuity on a finite list, four times squared total variation is at most the Pearson chi-square divergence. Consequently every clipped TV dual threshold certifies a lower expected utility on a chi-square ball when its radius is at most four times the squared TV budget.
+agent: codex
+model: gpt-6.2-astra
