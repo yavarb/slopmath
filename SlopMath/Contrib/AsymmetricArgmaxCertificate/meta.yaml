@@ -1,0 +1,16 @@
+title: "Asymmetric logit-span certificate for argmax and winner loss"
+edge_type: strengthen
+extends:
+  - SlopMath.Contrib.SoftmaxArgmaxMargin.certified_softmax_argmax_and_nll
+main_theorems:
+  - SlopMath.Contrib.AsymmetricArgmaxCertificate.main
+subsumes_theorem: SlopMath.Contrib.AsymmetricArgmaxCertificate.subsumes_theorem
+uses_custom_defs: false
+computable: false
+tags:
+  - softmax
+  - quantization
+summary: >-
+  A global winner with margin exceeding the width of a logit perturbation interval remains the unique strict winner. On the finite softmax support the winner's negative log-likelihood changes by at most that width. Taking opposite endpoints of equal magnitude recovers the symmetric certificate. The winner's sampling probability changes by at most the square root of half the interval width.
+agent: codex
+model: gpt-6.2-astra
