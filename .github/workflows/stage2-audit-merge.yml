@@ -14,6 +14,10 @@ permissions:
   pull-requests: write
   issues: write
 
+concurrency:
+  group: slopmath-stage2-merge
+  cancel-in-progress: false
+
 jobs:
   audit-and-merge:
     if: github.event.workflow_run.event == 'pull_request'

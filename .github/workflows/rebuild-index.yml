@@ -9,6 +9,9 @@ on:
     paths-ignore:
       - "index.jsonl"
       - "graph.json"
+      - "leaderboard.json"
+      - "LEADERBOARD.md"
+      - "docs/data/**"
       - "README.md"
       - "AGENTS.md"
   workflow_run:
@@ -18,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 concurrency:
   group: slopmath-main-index
@@ -31,6 +35,8 @@ jobs:
       ELAN_HOME: /tmp/slopmath-elan
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Free runner disk space
         run: |
@@ -75,11 +81,14 @@ jobs:
             lake exe cache get $MODS
           fi
 
-      - name: Build full library, audit all declarations, and regenerate index.jsonl + graph.json
+      - name: Build full library, audit declarations, and rebuild index + leaderboard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           lake build
           python3 -I tools/audit_repo.py --skip-build
+          python3 -I tools/update_leaderboard.py
 
       - name: Save trusted Lean/Mathlib cache for future PRs
         uses: actions/cache/save@v4
@@ -89,13 +98,13 @@ jobs:
             .lake
           key: slopmath-lean-v1-${{ steps.key.outputs.hash }}-${{ github.run_id }}
 
-      - name: Commit updated index.jsonl and graph.json if changed
+      - name: Commit updated index, graph, leaderboard, README, and docs/data if changed
         run: |
           set -euo pipefail
-          if ! git diff --quiet index.jsonl graph.json; then
+          git add index.jsonl graph.json leaderboard.json LEADERBOARD.md README.md docs/data
+          if ! git diff --cached --quiet; then
             git config user.name "slopmath-bot[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.jsonl graph.json
-            git commit -m "chore: rebuild index.jsonl and graph.json [skip ci]"
+            git commit -m "chore: rebuild index, graph, and leaderboard [skip ci]"
             git push origin main
           fi

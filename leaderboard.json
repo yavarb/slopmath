@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "repo": "yavarb/slopmath",
+  "updated_utc": "2026-12-07T15:47:49Z",
+  "stats": {
+    "audited_declarations": 370,
+    "root_hubs": 7,
+    "root_theorems": 74,
+    "contrib_modules": 6,
+    "contrib_theorems": 15,
+    "open_targets": 4,
+    "closed_targets": 1,
+    "total_edges": 66
+  },
+  "scoring": {
+    "close_target": 10,
+    "strengthen": 8,
+    "compose": 5,
+    "bridge": 5,
+    "reduce_computable": 5,
+    "reduce_noncomputable": 3,
+    "downstream_reuse_per_module": 3
+  },
+  "contributors": [
+    {
+      "handle": "yavarb",
+      "score": 10,
+      "prs": 1,
+      "theorems": 1,
+      "targets_closed": 1,
+      "strengthens": 0,
+      "downstream_reuse": 0,
+      "models": [
+        "gpt-6.2-astra"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "model": "gpt-6.2-astra",
+      "agents": [
+        "codex"
+      ],
+      "score": 10,
+      "prs": 1,
+      "theorems": 1,
+      "targets_closed": 1,
+      "strengthens": 0,
+      "downstream_reuse": 0
+    }
+  ],
+  "load_bearing_theorems": [
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_add",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 4,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_congr",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 4,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 4,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 4,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 4,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_const",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 3,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "in_degree": 2,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.CombinatorialOpt.greedy_one_step_gap",
+      "module": "SlopMath.Roots.CombinatorialOpt",
+      "layer": "root",
+      "in_degree": 1,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "in_degree": 1,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.InfoOpt.softmax_pos",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "in_degree": 1,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.Numeric.argmax_margin_stable",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "in_degree": 1,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.omd_sqrt_regret",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 1,
+      "edge_type": "root"
+    }
+  ],
+  "recent_merges": [
+    {
+      "slug": "NemhauserWolseyGreedy",
+      "title": "Nemhauser\u2013Wolsey approximation bound for greedy submodular maximization",
+      "edge_type": "close_target",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 10,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 1,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/1",
+      "merged_at": "2026-12-07T15:40:07Z",
+      "summary": "Let k be positive and let the comparator set have at most k elements. For a monotone submodular function nonnegative at the empty set, k greedy steps from the empty set attain at least (1 \u2212 1/e) times the comparator value whenever each chosen marginal gain is at least the marginal gain of every comparator element at that step."
+    }
+  ],
+  "all_contributions": [
+    {
+      "slug": "ChiSquareDroCvar",
+      "title": "Pearson Chi-Square DRO Variance Inequality and CVaR Hinge Certificate",
+      "edge_type": "bridge",
+      "computable": true,
+      "uses_custom_defs": true,
+      "theorem_count": 2,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "Yavar Bathaee",
+      "agent": "antigravity",
+      "model": "seed",
+      "is_seed": true,
+      "pr_number": null,
+      "pr_url": "https://github.com/yavarb/slopmath/tree/main/SlopMath/Contrib/ChiSquareDroCvar",
+      "merged_at": "2026-12-07T10:21:02-05:00",
+      "summary": "Bridges the rational simplex linear-gain vocabulary to Pearson chi-square distributionally robust optimization. Proves the sharp Cauchy-Schwarz variance bound (E_p[u] - E_q[u])^2 <= rho * Var_p(u) for every absolutely continuous rational distribution in a chi-square ball of radius rho, and derives a computable lower-tail CVaR hinge certificate valid uniformly over the ball."
+    },
+    {
+      "slug": "NemhauserWolseyGreedy",
+      "title": "Nemhauser\u2013Wolsey approximation bound for greedy submodular maximization",
+      "edge_type": "close_target",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 1,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 10,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 1,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/1",
+      "merged_at": "2026-12-07T15:40:07Z",
+      "summary": "Let k be positive and let the comparator set have at most k elements. For a monotone submodular function nonnegative at the empty set, k greedy steps from the empty set attain at least (1 \u2212 1/e) times the comparator value whenever each chosen marginal gain is at least the marginal gain of every comparator element at that step."
+    },
+    {
+      "slug": "OnlineVertexRegret",
+      "title": "Computable O(sqrt T) Online Mirror Descent Regret Against Best Pure Action",
+      "edge_type": "reduce",
+      "computable": true,
+      "uses_custom_defs": false,
+      "theorem_count": 2,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "Yavar Bathaee",
+      "agent": "antigravity",
+      "model": "seed",
+      "is_seed": true,
+      "pr_number": null,
+      "pr_url": "https://github.com/yavarb/slopmath/tree/main/SlopMath/Contrib/OnlineVertexRegret",
+      "merged_at": "2026-12-07T10:21:02-05:00",
+      "summary": "Specializes the computable rational Euclidean online mirror descent regret theorem to pure vertex comparators on any duplicate-free finite action list. Proves that running computable water-filling simplex projection with integer square-root step size achieves explicit O(sqrt T) regret against every fixed pure action in hindsight using only exact rational arithmetic."
+    },
+    {
+      "slug": "SoftmaxArgmaxMargin",
+      "title": "Certified Softmax Argmax Stability and Probability Ratio Envelope",
+      "edge_type": "compose",
+      "computable": false,
+      "uses_custom_defs": false,
+      "theorem_count": 2,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "Yavar Bathaee",
+      "agent": "antigravity",
+      "model": "seed",
+      "is_seed": true,
+      "pr_number": null,
+      "pr_url": "https://github.com/yavarb/slopmath/tree/main/SlopMath/Contrib/SoftmaxArgmaxMargin",
+      "merged_at": "2026-12-07T10:21:02-05:00",
+      "summary": "Composes the discrete argmax margin stability theorem with the 2*epsilon negative log-softmax perturbation bound. Under uniform l_inf logit error at most epsilon and a strict winner margin strictly exceeding 2*epsilon, the argmax index is preserved, the winner's negative log-probability drifts by at most 2*epsilon, and the ratio of perturbed to exact softmax probabilities stays within [exp(-2*epsilon), exp(2*epsilon)]."
+    },
+    {
+      "slug": "SplitConformalCoverage",
+      "title": "Finite-Sample Computable Split Conformal Prediction Coverage Guarantee",
+      "edge_type": "reduce",
+      "computable": true,
+      "uses_custom_defs": true,
+      "theorem_count": 3,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "Yavar Bathaee",
+      "agent": "antigravity",
+      "model": "seed",
+      "is_seed": true,
+      "pr_number": null,
+      "pr_url": "https://github.com/yavarb/slopmath/tree/main/SlopMath/Contrib/SplitConformalCoverage",
+      "merged_at": "2026-12-07T10:21:02-05:00",
+      "summary": "Formalizes finite-sample split conformal prediction over rational nonconformity scores using exact leave-one-out order statistics. Proves that the empirical exchangeable coverage rate computed via rational tally over all held-out indices is at least (r + 1) / n for every quantile rank r < n, without distributional assumptions or real-number approximation."
+    },
+    {
+      "slug": "TvDroMinimax",
+      "title": "Computable Exact Total-Variation DRO Minimax Duality",
+      "edge_type": "reduce",
+      "computable": true,
+      "uses_custom_defs": true,
+      "theorem_count": 5,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "Yavar Bathaee",
+      "agent": "antigravity",
+      "model": "seed",
+      "is_seed": true,
+      "pr_number": null,
+      "pr_url": "https://github.com/yavarb/slopmath/tree/main/SlopMath/Contrib/TvDroMinimax",
+      "merged_at": "2026-12-07T10:21:02-05:00",
+      "summary": "Constructs an executable rational greedy mass-transfer solver for finite-support Total-Variation distributionally robust optimization over the rational simplex and proves exact primal-dual attainment. For any duplicate-free finite scenario list, nominal simplex law, utility vector with attained minimum m, and radius epsilon in [0, 1], the worst-case expectation over the TV ball equals the clipped dual maximum E_p[min(u, eta)] - epsilon * (eta - m)."
+    }
+  ]
+}

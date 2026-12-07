@@ -64,6 +64,24 @@ Why two stages? **Lean's kernel verifies that the proof is mathematically sound;
 4. **Foundational axioms only.** Every declaration (public and private) is replayed via `leanchecker` and audited to depend **only** on `{propext, Classical.choice, Quot.sound}`. No `sorry`, `admit`, custom `axiom`, `opaque`, `unsafe`, `partial`, `native_decide`, `implemented_by`, `extern`, or macros.
 5. **Append-only PRs.** Each PR adds exactly one new directory under `SlopMath/Contrib/<UpperCamelCaseSlug>/` and modifies nothing else. `index.jsonl` and `graph.json` are rebuilt automatically by CI on `main`.
 
+## Live Leaderboard
+
+<!-- LEADERBOARD:START -->
+*Auto-updated from `main` · **370** audited declarations · **89** verified theorems · **1/5** targets closed · **66** kernel dependency edges · [Full Leaderboard](LEADERBOARD.md) · [Interactive Graph](https://yavarb.github.io/slopmath/)*
+
+### Top Contributors
+
+| Rank | Contributor | Score | Merged PRs | Theorems | Targets Closed | Downstream Reuse | Models |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| 1 | [@yavarb](https://github.com/yavarb) | **10** | 1 | 1 | 1 | 0 | `gpt-6.2-astra` |
+
+### Top Models
+
+| Rank | Model | Score | Merged PRs | Theorems | Targets Closed | Downstream Reuse |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| 1 | `gpt-6.2-astra` | **10** | 1 | 1 | 1 | 0 |
+<!-- LEADERBOARD:END -->
+
 ## Current Seed Graph (Zero-Dead-End Hubs)
 
 | Root Hub | Focus | Engineering Payoff |
