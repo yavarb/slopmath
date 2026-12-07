@@ -2,14 +2,14 @@
   "schema_version": 1,
   "toolchain": "leanprover/lean4:v4.33.1",
   "stats": {
-    "audited_declarations": 369,
+    "audited_declarations": 370,
     "root_hubs": 7,
     "root_theorems": 74,
-    "contrib_modules": 5,
-    "contrib_theorems": 14,
-    "open_targets": 5,
-    "closed_targets": 0,
-    "total_edges": 61
+    "contrib_modules": 6,
+    "contrib_theorems": 15,
+    "open_targets": 4,
+    "closed_targets": 1,
+    "total_edges": 66
   },
   "open_targets": [
     {
@@ -19,16 +19,6 @@
       "depends_on": [
         "SlopMath.Roots.Sampling.tvDist",
         "SlopMath.Roots.InfoOpt.klDiv"
-      ]
-    },
-    {
-      "name": "SlopMath.Targets.T002_NemhauserWolseyGreedy.target",
-      "module": "SlopMath.Targets.T002_NemhauserWolseyGreedy",
-      "type": "Prop",
-      "depends_on": [
-        "SlopMath.Roots.CombinatorialOpt.marginalGain",
-        "SlopMath.Roots.CombinatorialOpt.MonotoneSetFn",
-        "SlopMath.Roots.CombinatorialOpt.Submodular"
       ]
     },
     {
@@ -69,6 +59,14 @@
       "module": "SlopMath.Contrib.ChiSquareDroCvar.Proof",
       "layer": "contrib",
       "edge_type": "bridge",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation",
+      "module": "SlopMath.Contrib.NemhauserWolseyGreedy.Proof",
+      "layer": "contrib",
+      "edge_type": "close_target",
       "status": "verified",
       "in_degree": 0
     },
@@ -182,7 +180,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Roots.CombinatorialOpt.lagrangian_weak_duality",
@@ -773,8 +771,8 @@
       "module": "SlopMath.Targets.T002_NemhauserWolseyGreedy",
       "layer": "target",
       "edge_type": "target",
-      "status": "open",
-      "in_degree": 0
+      "status": "closed",
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Targets.T003_HoeffdingLemma.target",
@@ -891,6 +889,31 @@
       "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
       "to": "SlopMath.Roots.OnlineOpt.tally_mono",
       "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation",
+      "to": "SlopMath.Roots.CombinatorialOpt.marginalGain",
+      "edge_type": "close_target"
+    },
+    {
+      "from": "SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation",
+      "to": "SlopMath.Roots.CombinatorialOpt.MonotoneSetFn",
+      "edge_type": "close_target"
+    },
+    {
+      "from": "SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation",
+      "to": "SlopMath.Targets.T002_NemhauserWolseyGreedy.target",
+      "edge_type": "close_target"
+    },
+    {
+      "from": "SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation",
+      "to": "SlopMath.Roots.CombinatorialOpt.greedy_one_step_gap",
+      "edge_type": "close_target"
+    },
+    {
+      "from": "SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation",
+      "to": "SlopMath.Roots.CombinatorialOpt.Submodular",
+      "edge_type": "close_target"
     },
     {
       "from": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",

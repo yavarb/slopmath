@@ -11,6 +11,9 @@ on:
       - "graph.json"
       - "README.md"
       - "AGENTS.md"
+  workflow_run:
+    workflows: ["Stage 2 — AI Statement Audit & Merge"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
