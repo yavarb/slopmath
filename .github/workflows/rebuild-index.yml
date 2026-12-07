@@ -106,5 +106,13 @@ jobs:
             git config user.name "slopmath-bot[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "chore: rebuild index, graph, and leaderboard [skip ci]"
-            git push origin main
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin main; then
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
           fi
