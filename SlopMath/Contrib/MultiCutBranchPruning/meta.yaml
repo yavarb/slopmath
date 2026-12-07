@@ -1,0 +1,16 @@
+title: "Lossless finite branch pruning by a pointwise minimum of Lagrangian cuts"
+edge_type: compose
+extends:
+  - SlopMath.Contrib.LagrangianMultiCut.main
+  - SlopMath.Roots.CombinatorialOpt.bnb_branch_dominated
+main_theorems:
+  - SlopMath.Contrib.MultiCutBranchPruning.main
+uses_custom_defs: false
+computable: false
+tags:
+  - branch-and-bound
+  - lagrangian-duality
+summary: >-
+  For a nonempty finite branch in a finite feasible candidate set, maximize over branch candidates the minimum of their finitely many Lagrangian cut values. If this bound is below or equal to a feasible incumbent's value, retaining the incumbent and deleting the branch preserves the exact maximum, including ties.
+agent: codex
+model: gpt-6.2-astra
