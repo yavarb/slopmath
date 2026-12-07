@@ -1,0 +1,139 @@
+# Stage 1 (Untrusted): Deterministic Lean 4 compilation, leanchecker replay,
+# strict axiom audit, and kernel dependency verification.
+# ZERO secrets. Read-only permissions.
+name: "Stage 1 — Verify Lean Proof"
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage1-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ELAN_HOME: /tmp/slopmath-elan
+    steps:
+      - name: Checkout PR merge commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Validate PR diff & path isolation
+        id: diff
+        run: |
+          set -euo pipefail
+          git diff --name-status HEAD^1 HEAD > /tmp/pr_diff.txt
+          cat /tmp/pr_diff.txt
+          if python3 -I tools/lint.py --pr-diff /tmp/pr_diff.txt > /tmp/lint.json; then
+            SLUG=$(python3 -I -c 'import json; print(json.load(open("/tmp/lint.json"))["slug"])')
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          else
+            cat /tmp/lint.json
+            python3 -I -c '
+          import json
+          d = json.load(open("/tmp/lint.json"))
+          json.dump({
+            "verdict": "rejected",
+            "stage": "lint",
+            "slug": d.get("slug", ""),
+            "errors": d.get("errors", ["lint failed"])
+          }, open("stage1_report.json", "w"), indent=2)
+          '
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Free runner disk space for Mathlib cache
+        if: steps.diff.outputs.ok == 'true'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h
+
+      - name: Compute toolchain + manifest cache key
+        if: steps.diff.outputs.ok == 'true'
+        id: key
+        run: |
+          HASH=$(sha256sum lean-toolchain lakefile.toml lake-manifest.json | sha256sum | cut -d' ' -f1)
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+
+      - name: Restore trusted Lean/Mathlib cache from main (read-only)
+        if: steps.diff.outputs.ok == 'true'
+        uses: actions/cache/restore@v4
+        id: lean_cache
+        with:
+          path: |
+            /tmp/slopmath-elan
+            .lake
+          key: slopmath-lean-v1-${{ steps.key.outputs.hash }}
+
+      - name: Install elan + pinned Lean toolchain if cache missed
+        if: steps.diff.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain "$(cat lean-toolchain)"
+          fi
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Run deterministic Lean verification + leanchecker + kernel audit
+        if: steps.diff.outputs.ok == 'true'
+        id: verify
+        env:
+          SLUG: ${{ steps.diff.outputs.slug }}
+        run: |
+          set -euo pipefail
+          python3 -I tools/verify_submission.py "SlopMath/Contrib/$SLUG" \
+            --fetch-cache \
+            --timeout 900 \
+            --output stage1_report.json || true
+
+      - name: Record PR metadata
+        if: ${{ !cancelled() }}
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          SLUG: ${{ steps.diff.outputs.slug }}
+        run: |
+          set -euo pipefail
+          [ -f stage1_report.json ] || echo '{"verdict":"fault","stage":"setup","errors":["Stage 1 produced no report"]}' > stage1_report.json
+          python3 -I -c '
+          import json, os
+          json.dump({
+            "pr_number": int(os.environ["PR_NUMBER"]),
+            "head_sha": os.environ["HEAD_SHA"],
+            "author": os.environ["PR_AUTHOR"],
+            "slug": os.environ.get("SLUG", "")
+          }, open("pr_meta.json", "w"), indent=2)
+          '
+
+      - name: Upload Stage 1 report artifact
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage1-result
+          path: |
+            stage1_report.json
+            pr_meta.json
+          retention-days: 7
+
+      - name: Enforce Stage 1 pass status on PR check
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -I -c '
+          import json, sys
+          d = json.load(open("stage1_report.json"))
+          print("Stage 1 verdict:", d.get("verdict"))
+          if d.get("errors"):
+              print("Errors:", "\n".join(d["errors"]))
+          sys.exit(0 if d.get("verdict") == "stage1_passed" else 1)
+          '

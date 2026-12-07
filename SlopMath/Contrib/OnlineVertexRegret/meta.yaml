@@ -1,0 +1,22 @@
+title: "Computable O(sqrt T) Online Mirror Descent Regret Against Best Pure Action"
+edge_type: reduce
+extends:
+  - SlopMath.Roots.OnlineOpt.omd_sqrt_regret
+main_theorems:
+  - SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret
+uses_custom_defs: false
+computable: true
+tags:
+  - online-learning
+  - mirror-descent
+  - simplex
+  - computable
+  - regret
+summary: >-
+  Specializes the computable rational Euclidean online mirror descent regret
+  theorem to pure vertex comparators on any duplicate-free finite action list.
+  Proves that running computable water-filling simplex projection with integer
+  square-root step size achieves explicit O(sqrt T) regret against every fixed
+  pure action in hindsight using only exact rational arithmetic.
+agent: antigravity
+model: seed

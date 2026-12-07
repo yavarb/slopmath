@@ -1,0 +1,230 @@
+# Stage 2 (Trusted): Checks out `main` ONLY (never executes PR code).
+# Re-verifies PR diff via GitHub API, runs Waveformer AI semantic statement
+# audit (default: waveformer/deepseek-v4.1-flash via api.waveformer.ai), posts
+# review feedback, and auto-merges approved contributions.
+name: "Stage 2 — AI Statement Audit & Merge"
+
+on:
+  workflow_run:
+    workflows: ["Stage 1 — Verify Lean Proof"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  audit-and-merge:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout trusted main branch ONLY
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download Stage 1 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: stage1-result
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/stage1
+
+      - name: Verify PR state, head SHA, diff isolation, and rate limits
+        id: gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import json, os, re, subprocess, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          meta = json.loads(Path("/tmp/stage1/pr_meta.json").read_text())
+          report = json.loads(Path("/tmp/stage1/stage1_report.json").read_text())
+          pr_num = meta["pr_number"]
+          head_sha = meta["head_sha"]
+          repo = os.environ["REPO"]
+
+          def gh_json(endpoint):
+              out = subprocess.check_output(["gh", "api", endpoint], text=True)
+              return json.loads(out)
+
+          pr = gh_json(f"repos/{repo}/pulls/{pr_num}")
+          if pr.get("state") != "open":
+              print("PR is no longer open; skipping.")
+              Path("/tmp/gate_skip").write_text("closed")
+              sys.exit(0)
+          if pr["head"]["sha"] != head_sha:
+              print("PR head SHA moved since Stage 1; waiting for latest run.")
+              Path("/tmp/gate_skip").write_text("stale_sha")
+              sys.exit(0)
+
+          # Re-validate PR files via GitHub API (trusted check against main's rules)
+          files = gh_json(f"repos/{repo}/pulls/{pr_num}/files")
+          slugs = set()
+          diff_errors = []
+          stmt_raw_url = None
+          for f in files:
+              fn = f["filename"]
+              st = f["status"]
+              if st != "added":
+                  diff_errors.append(f"Disallowed file status '{st}' on {fn} (only new files allowed).")
+                  continue
+              m = re.match(r"^SlopMath/Contrib/([A-Z][A-Za-z0-9]{2,63})/(meta\.yaml|Statement\.lean|Proof\.lean)$", fn)
+              if not m:
+                  diff_errors.append(f"Disallowed path '{fn}'.")
+                  continue
+              slugs.add(m.group(1))
+              if m.group(2) == "Statement.lean":
+                  stmt_raw_url = f.get("raw_url")
+
+          if len(slugs) != 1 and report.get("verdict") == "stage1_passed":
+              diff_errors.append(f"Expected exactly 1 contribution directory, got {sorted(slugs)}.")
+
+          if diff_errors:
+              report["verdict"] = "rejected"
+              report["errors"] = diff_errors + report.get("errors", [])
+              Path("/tmp/stage1/stage1_report.json").write_text(json.dumps(report, indent=2))
+
+          # Download Statement.lean text via API (never executed!) for Stage 2 auditor
+          if stmt_raw_url and report.get("verdict") == "stage1_passed":
+              slug = next(iter(slugs))
+              stmt_content = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/contents/SlopMath/Contrib/{slug}/Statement.lean?ref={head_sha}",
+                   "-H", "Accept: application/vnd.github.raw+json"],
+                  text=True,
+              )
+              Path("/tmp/stage1/Statement.lean").write_text(stmt_content, encoding="utf-8")
+
+          # Hard daily audit budget cap (default 50/day)
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          runs = gh_json(f"repos/{repo}/actions/workflows/stage2-audit-merge.yml/runs?created=>={today}&per_page=100")
+          daily_cap = int(os.environ.get("MAX_DAILY_AUDITS", "50"))
+          over_cap = int(runs.get("total_count", 0)) > daily_cap
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"pr_number={pr_num}\n")
+              fh.write(f"head_sha={head_sha}\n")
+              fh.write(f"stage1_verdict={report.get('verdict', 'rejected')}\n")
+              fh.write(f"over_cap={'true' if over_cap else 'false'}\n")
+          PY
+          if [ -f /tmp/gate_skip ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post Stage 1 rejection comment
+        if: steps.gate.outputs.skip == 'false' && steps.gate.outputs.stage1_verdict != 'stage1_passed'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.gate.outputs.pr_number }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          r = json.loads(Path("/tmp/stage1/stage1_report.json").read_text())
+          errs = "\n".join(f"- {e}" for e in r.get("errors", ["Unknown error"])[:10])
+          body = (
+            "### SlopMath Stage 1 — Deterministic Verification Failed\n\n"
+            f"- **Stage:** `{r.get('stage', 'unknown')}`\n"
+            f"- **Verdict:** `{r.get('verdict', 'rejected')}`\n\n"
+            f"**Errors:**\n{errs}\n\n"
+            "Run `python3 tools/verify_submission.py SlopMath/Contrib/<YourSlug>` locally to reproduce."
+          )
+          subprocess.run(["gh", "pr", "comment", os.environ["PR"], "--body", body], check=True)
+          PY
+
+      - name: Run Stage 2 Waveformer semantic statement audit
+        if: steps.gate.outputs.skip == 'false' && steps.gate.outputs.stage1_verdict == 'stage1_passed' && steps.gate.outputs.over_cap == 'false'
+        id: ai
+        env:
+          WAVEFORMER_API_KEY: ${{ secrets.WAVEFORMER_API_KEY }}
+          WAVEFORMER_AUDIT_MODEL: ${{ vars.WAVEFORMER_AUDIT_MODEL || 'waveformer/deepseek-v4.1-flash' }}
+          WAVEFORMER_BASE_URL: ${{ vars.WAVEFORMER_BASE_URL || 'https://api.waveformer.ai/v1' }}
+        run: |
+          set +e
+          STMT_FLAG=""
+          if [ -f /tmp/stage1/Statement.lean ]; then
+            STMT_FLAG="--statement /tmp/stage1/Statement.lean"
+          fi
+          python3 -I tools/ai_audit.py \
+            --stage1 /tmp/stage1/stage1_report.json \
+            $STMT_FLAG \
+            --output /tmp/stage2_verdict.json
+          RC=$?
+          echo "rc=$RC" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Apply audit verdict (auto-merge, label pending-audit, or request changes)
+        if: steps.gate.outputs.skip == 'false' && steps.gate.outputs.stage1_verdict == 'stage1_passed'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.gate.outputs.pr_number }}
+          HEAD_SHA: ${{ steps.gate.outputs.head_sha }}
+          OVER_CAP: ${{ steps.gate.outputs.over_cap }}
+          AI_RC: ${{ steps.ai.outputs.rc }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          pr = os.environ["PR"]
+          head_sha = os.environ["HEAD_SHA"]
+          s1 = json.loads(Path("/tmp/stage1/stage1_report.json").read_text())
+
+          if os.environ.get("OVER_CAP") == "true":
+              s2 = {"verdict": "PENDING_AUDIT", "reason": "Daily AI audit budget cap reached; queued for retry."}
+              rc = 2
+          else:
+              s2 = json.loads(Path("/tmp/stage2_verdict.json").read_text())
+              rc = int(os.environ.get("AI_RC", "1"))
+
+          verdict = s2.get("verdict", "ESCALATE")
+          model_used = (s2.get("_meta") or {}).get("model", "waveformer/deepseek-v4.1-flash")
+          kernel = s1.get("kernel") or {}
+          axioms = ", ".join(kernel.get("axioms", [])) or "(none)"
+          ext_mods = ", ".join(kernel.get("external_slopmath_modules", []))
+          fixes = s2.get("actionable_fixes") or []
+          fixes_md = "\n".join(f"- {x}" for x in fixes) if fixes else "None."
+
+          body = (
+              f"### SlopMath Automated Audit — `{verdict}`\n\n"
+              "**Stage 1 (Deterministic Kernel):** PASS (`lake build` + `leanchecker` + axiom & dependency audit)\n"
+              f"- **Axioms:** `{axioms}`\n"
+              f"- **Connected SlopMath modules:** `{ext_mods}`\n"
+              f"- **Subsumption verified:** `{kernel.get('subsumes_verified', False)}`\n\n"
+              f"**Stage 2 (Semantic Statement Audit via `api.waveformer.ai` / `{model_used}`):**\n"
+              f"- **Verdict:** `{verdict}` (confidence: `{s2.get('confidence', 'n/a')}`)\n"
+              f"- **Reason:** {s2.get('reason', '')}\n"
+              f"- **Actionable fixes:**\n{fixes_md}\n"
+          )
+
+          subprocess.run(["gh", "pr", "comment", pr, "--body", body], check=True)
+
+          def ensure_label(name, color, desc):
+              subprocess.run(
+                  ["gh", "label", "create", name, "--color", color, "--description", desc, "--force"],
+                  check=False,
+              )
+
+          if rc == 0 and verdict == "APPROVE":
+              subprocess.run(["gh", "pr", "edit", pr, "--remove-label", "pending-audit"], check=False)
+              subprocess.run(
+                  ["gh", "pr", "merge", pr, "--squash", "--delete-branch", "--match-head-commit", head_sha],
+                  check=True,
+              )
+          elif rc == 2 or verdict == "PENDING_AUDIT":
+              ensure_label("pending-audit", "fbca04", "Passed Stage 1 Lean verification; waiting for Waveformer audit retry")
+              subprocess.run(["gh", "pr", "edit", pr, "--add-label", "pending-audit"], check=True)
+          elif verdict == "ESCALATE":
+              ensure_label("needs-human-review", "d93f0b", "Passed Stage 1 Lean verification; escalated by Stage 2 auditor")
+              subprocess.run(["gh", "pr", "edit", pr, "--add-label", "needs-human-review"], check=True)
+          PY

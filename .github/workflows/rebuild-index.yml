@@ -1,0 +1,98 @@
+# Runs on main after every merge:
+# 1. Warms the trusted Lean/Mathlib `.lake` cache used by PR Stage 1 runs.
+# 2. Audits every SlopMath declaration and regenerates `index.jsonl` + `graph.json`.
+name: "Rebuild Index & Warm Cache"
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "index.jsonl"
+      - "graph.json"
+      - "README.md"
+      - "AGENTS.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slopmath-main-index
+  cancel-in-progress: false
+
+jobs:
+  rebuild-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      ELAN_HOME: /tmp/slopmath-elan
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+
+      - name: Compute cache key
+        id: key
+        run: |
+          HASH=$(sha256sum lean-toolchain lakefile.toml lake-manifest.json | sha256sum | cut -d' ' -f1)
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Lean/Mathlib cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            /tmp/slopmath-elan
+            .lake
+          key: slopmath-lean-v1-${{ steps.key.outputs.hash }}
+
+      - name: Install elan + pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain "$(cat lean-toolchain)"
+          fi
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch selective Mathlib cache for all SlopMath modules
+        run: |
+          set -euo pipefail
+          MODS=$(python3 -I - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools")
+          from verify_submission import collect_mathlib_imports
+          files = list(Path("SlopMath").rglob("*.lean"))
+          print(" ".join(collect_mathlib_imports(Path("."), files)))
+          PY
+          )
+          if [ -n "$MODS" ]; then
+            lake exe cache get $MODS
+          fi
+
+      - name: Build full library, audit all declarations, and regenerate index.jsonl + graph.json
+        run: |
+          set -euo pipefail
+          lake build
+          python3 -I tools/audit_repo.py --skip-build
+
+      - name: Save trusted Lean/Mathlib cache for future PRs
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /tmp/slopmath-elan
+            .lake
+          key: slopmath-lean-v1-${{ steps.key.outputs.hash }}-${{ github.run_id }}
+
+      - name: Commit updated index.jsonl and graph.json if changed
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet index.jsonl graph.json; then
+            git config user.name "slopmath-bot[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.jsonl graph.json
+            git commit -m "chore: rebuild index.jsonl and graph.json [skip ci]"
+            git push origin main
+          fi

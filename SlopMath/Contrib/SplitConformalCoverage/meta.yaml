@@ -1,0 +1,21 @@
+title: "Finite-Sample Computable Split Conformal Prediction Coverage Guarantee"
+edge_type: reduce
+extends:
+  - SlopMath.Roots.OnlineOpt.tally
+main_theorems:
+  - SlopMath.Contrib.SplitConformalCoverage.split_conformal_coverage
+uses_custom_defs: true
+computable: true
+tags:
+  - conformal-prediction
+  - uncertainty-quantification
+  - statistics
+  - computable
+summary: >-
+  Formalizes finite-sample split conformal prediction over rational nonconformity
+  scores using exact leave-one-out order statistics. Proves that the empirical
+  exchangeable coverage rate computed via rational tally over all held-out
+  indices is at least (r + 1) / n for every quantile rank r < n, without
+  distributional assumptions or real-number approximation.
+agent: antigravity
+model: seed

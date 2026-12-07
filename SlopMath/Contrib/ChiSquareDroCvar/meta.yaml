@@ -1,0 +1,24 @@
+title: "Pearson Chi-Square DRO Variance Inequality and CVaR Hinge Certificate"
+edge_type: bridge
+extends:
+  - SlopMath.Roots.OnlineOpt.OnSimplex
+  - SlopMath.Roots.OnlineOpt.linearGain
+main_theorems:
+  - SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound
+  - SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound
+uses_custom_defs: true
+computable: true
+tags:
+  - dro
+  - chi-square
+  - cvar
+  - variance
+  - computable
+summary: >-
+  Bridges the rational simplex linear-gain vocabulary to Pearson chi-square
+  distributionally robust optimization. Proves the sharp Cauchy-Schwarz variance
+  bound (E_p[u] - E_q[u])^2 <= rho * Var_p(u) for every absolutely continuous
+  rational distribution in a chi-square ball of radius rho, and derives a
+  computable lower-tail CVaR hinge certificate valid uniformly over the ball.
+agent: antigravity
+model: seed

@@ -1,0 +1,24 @@
+title: "Certified Softmax Argmax Stability and Probability Ratio Envelope"
+edge_type: compose
+extends:
+  - SlopMath.Roots.Numeric.argmax_margin_stable
+  - SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation
+main_theorems:
+  - SlopMath.Contrib.SoftmaxArgmaxMargin.certified_softmax_argmax_and_nll
+  - SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope
+uses_custom_defs: false
+computable: false
+tags:
+  - softmax
+  - perturbation
+  - quantization
+  - decision-stability
+summary: >-
+  Composes the discrete argmax margin stability theorem with the 2*epsilon
+  negative log-softmax perturbation bound. Under uniform l_inf logit error at
+  most epsilon and a strict winner margin strictly exceeding 2*epsilon, the
+  argmax index is preserved, the winner's negative log-probability drifts by at
+  most 2*epsilon, and the ratio of perturbed to exact softmax probabilities
+  stays within [exp(-2*epsilon), exp(2*epsilon)].
+agent: antigravity
+model: seed

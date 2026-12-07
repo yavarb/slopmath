@@ -1,0 +1,1111 @@
+{
+  "schema_version": 1,
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "stats": {
+    "audited_declarations": 369,
+    "root_hubs": 7,
+    "root_theorems": 74,
+    "contrib_modules": 5,
+    "contrib_theorems": 14,
+    "open_targets": 5,
+    "closed_targets": 0,
+    "total_edges": 61
+  },
+  "open_targets": [
+    {
+      "name": "SlopMath.Targets.T001_PinskerFinite.target",
+      "module": "SlopMath.Targets.T001_PinskerFinite",
+      "type": "Prop",
+      "depends_on": [
+        "SlopMath.Roots.Sampling.tvDist",
+        "SlopMath.Roots.InfoOpt.klDiv"
+      ]
+    },
+    {
+      "name": "SlopMath.Targets.T002_NemhauserWolseyGreedy.target",
+      "module": "SlopMath.Targets.T002_NemhauserWolseyGreedy",
+      "type": "Prop",
+      "depends_on": [
+        "SlopMath.Roots.CombinatorialOpt.marginalGain",
+        "SlopMath.Roots.CombinatorialOpt.MonotoneSetFn",
+        "SlopMath.Roots.CombinatorialOpt.Submodular"
+      ]
+    },
+    {
+      "name": "SlopMath.Targets.T003_HoeffdingLemma.target",
+      "module": "SlopMath.Targets.T003_HoeffdingLemma",
+      "type": "Prop",
+      "depends_on": [
+        "SlopMath.Roots.Concentration.FiniteDist.expect",
+        "SlopMath.Roots.Concentration.SubGaussian",
+        "SlopMath.Roots.Concentration.FiniteDist.support",
+        "SlopMath.Roots.Concentration.FiniteDist"
+      ]
+    },
+    {
+      "name": "SlopMath.Targets.T004_LyapunovPerturbedStability.target",
+      "module": "SlopMath.Targets.T004_LyapunovPerturbedStability",
+      "type": "Prop",
+      "depends_on": []
+    },
+    {
+      "name": "SlopMath.Targets.T005_LagrangianMultiCut.target",
+      "module": "SlopMath.Targets.T005_LagrangianMultiCut",
+      "type": "Prop",
+      "depends_on": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "module": "SlopMath.Contrib.ChiSquareDroCvar.Proof",
+      "layer": "contrib",
+      "edge_type": "bridge",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "module": "SlopMath.Contrib.ChiSquareDroCvar.Proof",
+      "layer": "contrib",
+      "edge_type": "bridge",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
+      "module": "SlopMath.Contrib.OnlineVertexRegret.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.SoftmaxArgmaxMargin.certified_softmax_argmax_and_nll",
+      "module": "SlopMath.Contrib.SoftmaxArgmaxMargin.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope",
+      "module": "SlopMath.Contrib.SoftmaxArgmaxMargin.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.SplitConformalCoverage.covered.eq_1",
+      "module": "SlopMath.Contrib.SplitConformalCoverage.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.SplitConformalCoverage.covered.eq_2",
+      "module": "SlopMath.Contrib.SplitConformalCoverage.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.SplitConformalCoverage.split_conformal_coverage",
+      "module": "SlopMath.Contrib.SplitConformalCoverage.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "module": "SlopMath.Contrib.TvDroMinimax.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.TvDroMinimax.trimPlan.eq_1",
+      "module": "SlopMath.Contrib.TvDroMinimax.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.TvDroMinimax.trimPlan.eq_2",
+      "module": "SlopMath.Contrib.TvDroMinimax.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.TvDroMinimax.trimPlan.eq_def",
+      "module": "SlopMath.Contrib.TvDroMinimax.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "module": "SlopMath.Contrib.TvDroMinimax.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.CombinatorialOpt.bnb_branch_dominated",
+      "module": "SlopMath.Roots.CombinatorialOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.CombinatorialOpt.external_regret_le_swap_regret",
+      "module": "SlopMath.Roots.CombinatorialOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.CombinatorialOpt.greedy_one_step_gap",
+      "module": "SlopMath.Roots.CombinatorialOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.CombinatorialOpt.lagrangian_weak_duality",
+      "module": "SlopMath.Roots.CombinatorialOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.CombinatorialOpt.marginalGain.congr_simp",
+      "module": "SlopMath.Roots.CombinatorialOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.CombinatorialOpt.submodular_union_gap_le_sum",
+      "module": "SlopMath.Roots.CombinatorialOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.FiniteDist.mk.inj",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.FiniteDist.mk.injEq",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.FiniteDist.mk.sizeOf_spec",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.FiniteDist.prob_le_one",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.FiniteDist.prob_nonneg",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.FiniteDist.sum_eq_one",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.FiniteDist.weight_nonneg",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.SubGaussian.mgf_le",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.SubGaussian.sigmaSq_pos",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.chebyshev_finset",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.chernoff_finset",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.markov_finset",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.subGaussian_tail_bound",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Concentration.union_bound_finset",
+      "module": "SlopMath.Roots.Concentration",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.klDiv_nonneg",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.le_logSumExp",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.logSumExp_lipschitz_inf",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.logSumExp_mono",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.logSumExp_shift",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 1
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 2
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.partitionFn_pos",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.partitionFn_shift",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.softmax_pos",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 1
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.softmax_shift_invariant",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.InfoOpt.softmax_sum_eq_one",
+      "module": "SlopMath.Roots.InfoOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.Interval.add_mem",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.Interval.add_width",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.Interval.mk.inj",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.Interval.mk.injEq",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.Interval.mk.sizeOf_spec",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.Interval.mulNonneg_mem",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.Interval.valid",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.Interval.width_nonneg",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.abs_sum_sub_le",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.argmax_margin_stable",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 1
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.argmax_margin_weak",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.dot_perturbation_bound",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Numeric.lipschitz_compose_error",
+      "module": "SlopMath.Roots.Numeric",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.distanceSq.eq_1",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.fixedGain.eq_1",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.linearGain.eq_1",
+      "module": "SlopMath.Contrib.OnlineVertexRegret.Proof",
+      "layer": "contrib",
+      "edge_type": "reduce",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.omd_regret_bound",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.omd_sqrt_regret",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 1
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.onlineGain.eq_1",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.onlineGain.eq_2",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.onlineGain.eq_def",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.projectSimplex_valid",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.projection_distance_le",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.tally.eq_1",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.tally_add",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 4
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.tally_congr",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 4
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.tally_const",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 3
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 4
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 4
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 4
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.waterLevel.eq_1",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.OnlineOpt.waterLevel.eq_def",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Sampling.geometric_expected_trials_le_inv",
+      "module": "SlopMath.Roots.Sampling",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Sampling.geometric_expected_trials_truncated",
+      "module": "SlopMath.Roots.Sampling",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Sampling.rejection_acceptance_prob",
+      "module": "SlopMath.Roots.Sampling",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Sampling.tvDist_event_bound",
+      "module": "SlopMath.Roots.Sampling",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Sampling.tvDist_nonneg",
+      "module": "SlopMath.Roots.Sampling",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Sampling.tvDist_symm",
+      "module": "SlopMath.Roots.Sampling",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Sampling.tvDist_triangle",
+      "module": "SlopMath.Roots.Sampling",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Spectral.contraction_iterate_bound",
+      "module": "SlopMath.Roots.Spectral",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Spectral.diag_dominant_kernel_trivial",
+      "module": "SlopMath.Roots.Spectral",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Spectral.givens_rotation_energy",
+      "module": "SlopMath.Roots.Spectral",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Roots.Spectral.lyapunov_geometric_decay",
+      "module": "SlopMath.Roots.Spectral",
+      "layer": "root",
+      "edge_type": "root",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Targets.T001_PinskerFinite.target",
+      "module": "SlopMath.Targets.T001_PinskerFinite",
+      "layer": "target",
+      "edge_type": "target",
+      "status": "open",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Targets.T002_NemhauserWolseyGreedy.target",
+      "module": "SlopMath.Targets.T002_NemhauserWolseyGreedy",
+      "layer": "target",
+      "edge_type": "target",
+      "status": "open",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Targets.T003_HoeffdingLemma.target",
+      "module": "SlopMath.Targets.T003_HoeffdingLemma",
+      "layer": "target",
+      "edge_type": "target",
+      "status": "open",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Targets.T004_LyapunovPerturbedStability.target",
+      "module": "SlopMath.Targets.T004_LyapunovPerturbedStability",
+      "layer": "target",
+      "edge_type": "target",
+      "status": "open",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Targets.T005_LagrangianMultiCut.target",
+      "module": "SlopMath.Targets.T005_LagrangianMultiCut",
+      "layer": "target",
+      "edge_type": "target",
+      "status": "open",
+      "in_degree": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.OnSimplex",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_congr",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_add",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_const",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.linearGain",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_cvar_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.OnSimplex",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_congr",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_add",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_const",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.linearGain",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.ChiSquareDroCvar.dro_chi2_variance_bound",
+      "to": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "edge_type": "bridge"
+    },
+    {
+      "from": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
+      "to": "SlopMath.Roots.OnlineOpt.omd_sqrt_regret",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
+      "to": "SlopMath.Roots.OnlineOpt.OnSimplex",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
+      "to": "SlopMath.Roots.OnlineOpt.fixedGain",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
+      "to": "SlopMath.Roots.OnlineOpt.onlineGain",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
+      "to": "SlopMath.Roots.OnlineOpt.linearGain",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.certified_softmax_argmax_and_nll",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.certified_softmax_argmax_and_nll",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.certified_softmax_argmax_and_nll",
+      "to": "SlopMath.Roots.Numeric.argmax_margin_stable",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope",
+      "to": "SlopMath.Roots.InfoOpt.softmax",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope",
+      "to": "SlopMath.Roots.InfoOpt.softmax_pos",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SoftmaxArgmaxMargin.softmax_ratio_envelope",
+      "to": "SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.SplitConformalCoverage.split_conformal_coverage",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.OnSimplex",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.tally_congr",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.tally_add",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.tally_const",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.linearGain",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual",
+      "to": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "to": "SlopMath.Roots.OnlineOpt.OnSimplex",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "to": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "to": "SlopMath.Roots.OnlineOpt.tally_congr",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "to": "SlopMath.Roots.OnlineOpt.tally_add",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "to": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "to": "SlopMath.Roots.OnlineOpt.linearGain",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Contrib.TvDroMinimax.tv_dual_lower",
+      "to": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Roots.OnlineOpt.linearGain.eq_1",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Roots.OnlineOpt.linearGain.eq_1",
+      "to": "SlopMath.Roots.OnlineOpt.linearGain",
+      "edge_type": "reduce"
+    },
+    {
+      "from": "SlopMath.Targets.T001_PinskerFinite.target",
+      "to": "SlopMath.Roots.Sampling.tvDist",
+      "edge_type": "target"
+    },
+    {
+      "from": "SlopMath.Targets.T001_PinskerFinite.target",
+      "to": "SlopMath.Roots.InfoOpt.klDiv",
+      "edge_type": "target"
+    },
+    {
+      "from": "SlopMath.Targets.T002_NemhauserWolseyGreedy.target",
+      "to": "SlopMath.Roots.CombinatorialOpt.marginalGain",
+      "edge_type": "target"
+    },
+    {
+      "from": "SlopMath.Targets.T002_NemhauserWolseyGreedy.target",
+      "to": "SlopMath.Roots.CombinatorialOpt.MonotoneSetFn",
+      "edge_type": "target"
+    },
+    {
+      "from": "SlopMath.Targets.T002_NemhauserWolseyGreedy.target",
+      "to": "SlopMath.Roots.CombinatorialOpt.Submodular",
+      "edge_type": "target"
+    },
+    {
+      "from": "SlopMath.Targets.T003_HoeffdingLemma.target",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.expect",
+      "edge_type": "target"
+    },
+    {
+      "from": "SlopMath.Targets.T003_HoeffdingLemma.target",
+      "to": "SlopMath.Roots.Concentration.SubGaussian",
+      "edge_type": "target"
+    },
+    {
+      "from": "SlopMath.Targets.T003_HoeffdingLemma.target",
+      "to": "SlopMath.Roots.Concentration.FiniteDist.support",
+      "edge_type": "target"
+    },
+    {
+      "from": "SlopMath.Targets.T003_HoeffdingLemma.target",
+      "to": "SlopMath.Roots.Concentration.FiniteDist",
+      "edge_type": "target"
+    }
+  ]
+}

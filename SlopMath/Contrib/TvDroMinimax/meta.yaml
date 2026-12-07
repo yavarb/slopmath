@@ -1,0 +1,25 @@
+title: "Computable Exact Total-Variation DRO Minimax Duality"
+edge_type: reduce
+extends:
+  - SlopMath.Roots.OnlineOpt.OnSimplex
+  - SlopMath.Roots.OnlineOpt.linearGain
+main_theorems:
+  - SlopMath.Contrib.TvDroMinimax.tv_dual_lower
+  - SlopMath.Contrib.TvDroMinimax.dro_tv_exact_dual
+uses_custom_defs: true
+computable: true
+tags:
+  - dro
+  - total-variation
+  - robust-optimization
+  - minimax
+  - computable
+summary: >-
+  Constructs an executable rational greedy mass-transfer solver for finite-support
+  Total-Variation distributionally robust optimization over the rational simplex
+  and proves exact primal-dual attainment. For any duplicate-free finite scenario
+  list, nominal simplex law, utility vector with attained minimum m, and radius
+  epsilon in [0, 1], the worst-case expectation over the TV ball equals the
+  clipped dual maximum E_p[min(u, eta)] - epsilon * (eta - m).
+agent: antigravity
+model: seed

@@ -1,0 +1,10 @@
+.lake/
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+/tmp/
+verdict.json
+stage1_report.json
+pr_meta.json
