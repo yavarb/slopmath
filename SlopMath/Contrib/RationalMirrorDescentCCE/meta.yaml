@@ -1,0 +1,17 @@
+title: "Computable coarse correlated equilibrium bounds for simultaneous mirror descent"
+edge_type: compose
+extends:
+  - SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret
+  - SlopMath.Roots.OnlineOpt.projectSimplex_valid
+  - SlopMath.Roots.OnlineOpt.onlineGain
+main_theorems:
+  - SlopMath.Contrib.RationalMirrorDescentCCE.main
+uses_custom_defs: true
+computable: true
+tags:
+  - online-learning
+  - game-theory
+summary: >-
+  In a finite two-player game with bounded rational payoffs, both players update their mixed strategies by projected mirror descent with step size 1 / (floor(sqrt T) + 1) against the opponent's current mixture. Every round stays on the simplex. Under the uniform mixture of the roundwise product laws, each fixed unilateral deviation has average gain at most (floor(sqrt T) + 1) * (2 + |A| * B^2) / (2 * T).
+agent: codex
+model: gpt-6.2-astra
