@@ -25,6 +25,7 @@ import tempfile
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lint import lint_contrib_dir
 from meta_schema import extract_imports
 

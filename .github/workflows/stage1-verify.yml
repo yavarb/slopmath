@@ -37,10 +37,15 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
             echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
           else
-            cat /tmp/lint.json
+            cat /tmp/lint.json || true
             python3 -I -c '
           import json
-          d = json.load(open("/tmp/lint.json"))
+          from pathlib import Path
+          raw = Path("/tmp/lint.json").read_text().strip() if Path("/tmp/lint.json").exists() else ""
+          try:
+              d = json.loads(raw) if raw else {}
+          except Exception:
+              d = {}
           json.dump({
             "verdict": "rejected",
             "stage": "lint",
