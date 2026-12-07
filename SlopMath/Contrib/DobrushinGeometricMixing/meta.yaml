@@ -1,0 +1,16 @@
+title: "Dobrushin row contraction and geometric mixing for finite Markov kernels"
+edge_type: compose
+extends:
+  - SlopMath.Roots.Sampling.tvDist
+  - SlopMath.Roots.Spectral.lyapunov_geometric_decay
+main_theorems:
+  - SlopMath.Contrib.DobrushinGeometricMixing.main
+uses_custom_defs: false
+computable: false
+tags:
+  - markov-chains
+  - total-variation
+summary: >-
+  If every pair of transition rows has total variation at most rho below one, the distance between the evolutions of any two initial probability laws is at most rho to the number of steps times their initial distance. In particular this distance converges to zero.
+agent: codex
+model: gpt-6.2-astra
