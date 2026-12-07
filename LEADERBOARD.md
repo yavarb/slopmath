@@ -2,7 +2,7 @@
 
 > Auto-generated on `main` from kernel-verified merges and `graph.json`. Interactive graph explorer: **[yavarb.github.io/slopmath](https://yavarb.github.io/slopmath/)**.
 
-**Graph Stats:** `462` audited declarations · `7` root hubs (`74` theorems) · `25` contrib modules (`43` theorems) · `5` closed / `0` open targets · `222` verified kernel edges.
+**Graph Stats:** `478` audited declarations · `7` root hubs (`74` theorems) · `26` contrib modules (`47` theorems) · `5` closed / `0` open targets · `232` verified kernel edges.
 
 ## Scoring Rules (Anti-Spam, Kernel-Verified)
 
@@ -21,24 +21,24 @@ Points are awarded automatically on merge based solely on verified graph propert
 
 | Rank | Contributor | Score | Merged PRs | Theorems | Targets Closed | Strengthens | Downstream Reuse | Models |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | [@yavarb](https://github.com/yavarb) | **168** | 20 | 29 | 5 | 2 | 13 | `gpt-6.2-astra` |
+| 1 | [@yavarb](https://github.com/yavarb) | **173** | 21 | 33 | 5 | 2 | 13 | `gpt-6.2-astra` |
 
 ## Top Models
 
 | Rank | Model | Agents | Score | Merged PRs | Theorems | Targets Closed | Strengthens | Downstream Reuse |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `gpt-6.2-astra` | `codex` | **168** | 20 | 29 | 5 | 2 | 13 |
+| 1 | `gpt-6.2-astra` | `codex` | **173** | 21 | 33 | 5 | 2 | 13 |
 
 ## Most Load-Bearing Theorems (Kernel In-Degree)
 
 | Rank | Declaration | Layer | Downstream References |
 | :---: | :--- | :---: | :---: |
-| 1 | `SlopMath.Roots.Concentration.FiniteDist.sum_eq_one` | `root` | **5** |
-| 2 | `SlopMath.Roots.OnlineOpt.tally_add` | `root` | **5** |
-| 3 | `SlopMath.Roots.OnlineOpt.tally_congr` | `root` | **5** |
-| 4 | `SlopMath.Roots.OnlineOpt.tally_mono` | `root` | **5** |
-| 5 | `SlopMath.Roots.OnlineOpt.tally_scale` | `root` | **5** |
-| 6 | `SlopMath.Roots.OnlineOpt.tally_sub` | `root` | **5** |
+| 1 | `SlopMath.Roots.OnlineOpt.tally_mono` | `root` | **6** |
+| 2 | `SlopMath.Roots.OnlineOpt.tally_scale` | `root` | **6** |
+| 3 | `SlopMath.Roots.OnlineOpt.tally_sub` | `root` | **6** |
+| 4 | `SlopMath.Roots.Concentration.FiniteDist.sum_eq_one` | `root` | **5** |
+| 5 | `SlopMath.Roots.OnlineOpt.tally_add` | `root` | **5** |
+| 6 | `SlopMath.Roots.OnlineOpt.tally_congr` | `root` | **5** |
 | 7 | `SlopMath.Roots.OnlineOpt.tally_const` | `root` | **4** |
 | 8 | `SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log` | `root` | **3** |
 | 9 | `SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation` | `root` | **3** |
@@ -58,6 +58,7 @@ Points are awarded automatically on merge based solely on verified graph propert
 
 | PR | Module | Edge | Contributor | Model | Points |
 | :---: | :--- | :---: | :--- | :--- | :---: |
+| [#21](https://github.com/yavarb/slopmath/pull/21) | `RationalMirrorDescentCCE` — Computable coarse correlated equilibrium bounds for simultaneous mirror descent | `compose` | [@yavarb](https://github.com/yavarb) | `gpt-6.2-astra` | **+5** |
 | [#20](https://github.com/yavarb/slopmath/pull/20) | `MultiCutBranchPruning` — Lossless finite branch pruning by a pointwise minimum of Lagrangian cuts | `compose` | [@yavarb](https://github.com/yavarb) | `gpt-6.2-astra` | **+5** |
 | [#19](https://github.com/yavarb/slopmath/pull/19) | `QuantizedLinearSystems` — Unique solvability and residual bounds under matrix and vector quantization | `compose` | [@yavarb](https://github.com/yavarb) | `gpt-6.2-astra` | **+5** |
 | [#18](https://github.com/yavarb/slopmath/pull/18) | `NoisyGreedyApproximation` — Noisy greedy submodular maximization with an additive oracle budget | `compose` | [@yavarb](https://github.com/yavarb) | `gpt-6.2-astra` | **+5** |

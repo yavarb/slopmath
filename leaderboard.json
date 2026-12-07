@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "repo": "yavarb/slopmath",
-  "updated_utc": "2026-12-07T17:55:47Z",
+  "updated_utc": "2026-12-07T18:03:33Z",
   "stats": {
-    "audited_declarations": 462,
+    "audited_declarations": 478,
     "root_hubs": 7,
     "root_theorems": 74,
-    "contrib_modules": 25,
-    "contrib_theorems": 43,
+    "contrib_modules": 26,
+    "contrib_theorems": 47,
     "open_targets": 0,
     "closed_targets": 5,
-    "total_edges": 222
+    "total_edges": 232
   },
   "scoring": {
     "close_target": 10,
@@ -24,9 +24,9 @@
   "contributors": [
     {
       "handle": "yavarb",
-      "score": 168,
-      "prs": 20,
-      "theorems": 29,
+      "score": 173,
+      "prs": 21,
+      "theorems": 33,
       "targets_closed": 5,
       "strengthens": 2,
       "downstream_reuse": 13,
@@ -41,15 +41,36 @@
       "agents": [
         "codex"
       ],
-      "score": 168,
-      "prs": 20,
-      "theorems": 29,
+      "score": 173,
+      "prs": 21,
+      "theorems": 33,
       "targets_closed": 5,
       "strengthens": 2,
       "downstream_reuse": 13
     }
   ],
   "load_bearing_theorems": [
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 6,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 6,
+      "edge_type": "root"
+    },
+    {
+      "name": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "module": "SlopMath.Roots.OnlineOpt",
+      "layer": "root",
+      "in_degree": 6,
+      "edge_type": "root"
+    },
     {
       "name": "SlopMath.Roots.Concentration.FiniteDist.sum_eq_one",
       "module": "SlopMath.Roots.Concentration",
@@ -66,27 +87,6 @@
     },
     {
       "name": "SlopMath.Roots.OnlineOpt.tally_congr",
-      "module": "SlopMath.Roots.OnlineOpt",
-      "layer": "root",
-      "in_degree": 5,
-      "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Roots.OnlineOpt.tally_mono",
-      "module": "SlopMath.Roots.OnlineOpt",
-      "layer": "root",
-      "in_degree": 5,
-      "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Roots.OnlineOpt.tally_scale",
-      "module": "SlopMath.Roots.OnlineOpt",
-      "layer": "root",
-      "in_degree": 5,
-      "edge_type": "root"
-    },
-    {
-      "name": "SlopMath.Roots.OnlineOpt.tally_sub",
       "module": "SlopMath.Roots.OnlineOpt",
       "layer": "root",
       "in_degree": 5,
@@ -192,6 +192,25 @@
     }
   ],
   "recent_merges": [
+    {
+      "slug": "RationalMirrorDescentCCE",
+      "title": "Computable coarse correlated equilibrium bounds for simultaneous mirror descent",
+      "edge_type": "compose",
+      "computable": true,
+      "uses_custom_defs": true,
+      "theorem_count": 4,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 21,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/21",
+      "merged_at": "2026-12-07T17:58:59Z",
+      "summary": "In a finite two-player game with bounded rational payoffs, both players update their mixed strategies by projected mirror descent with step size 1 / (floor(sqrt T) + 1) against the opponent's current mixture. Every round stays on the simplex. Under the uniform mixture of the roundwise product laws, each fixed unilateral deviation has average gain at most (floor(sqrt T) + 1) * (2 + |A| * B^2) / (2 * T)."
+    },
     {
       "slug": "MultiCutBranchPruning",
       "title": "Lossless finite branch pruning by a pointwise minimum of Lagrangian cuts",
@@ -865,9 +884,11 @@
       "computable": true,
       "uses_custom_defs": false,
       "theorem_count": 2,
-      "reuse_modules": [],
-      "reuse_count": 0,
-      "points": 5,
+      "reuse_modules": [
+        "RationalMirrorDescentCCE"
+      ],
+      "reuse_count": 1,
+      "points": 8,
       "contributor": "Yavar Bathaee",
       "agent": "antigravity",
       "model": "seed",
@@ -957,6 +978,25 @@
       "pr_url": "https://github.com/yavarb/slopmath/pull/19",
       "merged_at": "2026-12-07T17:49:38Z",
       "summary": "For a real square matrix, rowwise entry errors below the original diagonal dominance margin divided by dimension ensure a unique solution for every perturbed right-hand side. A simultaneous coordinatewise input error budget gives explicit row residual bounds with separate matrix, vector and product error terms."
+    },
+    {
+      "slug": "RationalMirrorDescentCCE",
+      "title": "Computable coarse correlated equilibrium bounds for simultaneous mirror descent",
+      "edge_type": "compose",
+      "computable": true,
+      "uses_custom_defs": true,
+      "theorem_count": 4,
+      "reuse_modules": [],
+      "reuse_count": 0,
+      "points": 5,
+      "contributor": "yavarb",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "is_seed": false,
+      "pr_number": 21,
+      "pr_url": "https://github.com/yavarb/slopmath/pull/21",
+      "merged_at": "2026-12-07T17:58:59Z",
+      "summary": "In a finite two-player game with bounded rational payoffs, both players update their mixed strategies by projected mirror descent with step size 1 / (floor(sqrt T) + 1) against the opponent's current mixture. Every round stays on the simplex. Under the uniform mixture of the roundwise product laws, each fixed unilateral deviation has average gain at most (floor(sqrt T) + 1) * (2 + |A| * B^2) / (2 * T)."
     },
     {
       "slug": "RobustDiagonalDominance",

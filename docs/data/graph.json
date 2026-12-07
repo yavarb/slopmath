@@ -2,14 +2,14 @@
   "schema_version": 1,
   "toolchain": "leanprover/lean4:v4.33.1",
   "stats": {
-    "audited_declarations": 462,
+    "audited_declarations": 478,
     "root_hubs": 7,
     "root_theorems": 74,
-    "contrib_modules": 25,
-    "contrib_theorems": 43,
+    "contrib_modules": 26,
+    "contrib_theorems": 47,
     "open_targets": 0,
     "closed_targets": 5,
-    "total_edges": 222
+    "total_edges": 232
   },
   "open_targets": [],
   "nodes": [
@@ -155,7 +155,7 @@
       "layer": "contrib",
       "edge_type": "reduce",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Contrib.PerturbedLyapunovDecay.main",
@@ -184,6 +184,38 @@
     {
       "id": "SlopMath.Contrib.QuantizedLinearSystems.main",
       "module": "SlopMath.Contrib.QuantizedLinearSystems.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "module": "SlopMath.Contrib.RationalMirrorDescentCCE.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.RationalMirrorDescentCCE.trajectory.eq_1",
+      "module": "SlopMath.Contrib.RationalMirrorDescentCCE.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.RationalMirrorDescentCCE.trajectory.eq_2",
+      "module": "SlopMath.Contrib.RationalMirrorDescentCCE.Proof",
+      "layer": "contrib",
+      "edge_type": "compose",
+      "status": "verified",
+      "in_degree": 0
+    },
+    {
+      "id": "SlopMath.Contrib.RationalMirrorDescentCCE.trajectory.eq_def",
+      "module": "SlopMath.Contrib.RationalMirrorDescentCCE.Proof",
       "layer": "contrib",
       "edge_type": "compose",
       "status": "verified",
@@ -779,7 +811,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.projection_distance_le",
@@ -827,7 +859,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 5
+      "in_degree": 6
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.tally_scale",
@@ -835,7 +867,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 5
+      "in_degree": 6
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.tally_sub",
@@ -843,7 +875,7 @@
       "layer": "root",
       "edge_type": "root",
       "status": "verified",
-      "in_degree": 5
+      "in_degree": 6
     },
     {
       "id": "SlopMath.Roots.OnlineOpt.waterLevel.eq_1",
@@ -1654,6 +1686,56 @@
     {
       "from": "SlopMath.Contrib.QuantizedLinearSystems.main",
       "to": "SlopMath.Contrib.RobustDiagonalDominance.main",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.OnSimplex",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_sub",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.onlineGain",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.omdStep",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_scale",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.linearGain",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.tally_mono",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Roots.OnlineOpt.projectSimplex_valid",
+      "edge_type": "compose"
+    },
+    {
+      "from": "SlopMath.Contrib.RationalMirrorDescentCCE.main",
+      "to": "SlopMath.Contrib.OnlineVertexRegret.omd_best_pure_action_regret",
       "edge_type": "compose"
     },
     {
