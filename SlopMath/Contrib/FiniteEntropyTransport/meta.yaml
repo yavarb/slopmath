@@ -1,0 +1,16 @@
+title: "Finite bounded-observable entropy transportation inequality"
+edge_type: compose
+extends:
+  - SlopMath.Contrib.FiniteGibbsVariational.main
+  - SlopMath.Contrib.HoeffdingFinite.main
+main_theorems:
+  - SlopMath.Contrib.FiniteEntropyTransport.main
+uses_custom_defs: false
+computable: false
+tags:
+  - relative-entropy
+  - concentration
+summary: >-
+  For a strictly positive finite prior and any normalized nonnegative posterior on its support, the squared change in expectation of a bounded observable is at most half its squared range times posterior-to-prior KL divergence. Posterior weights may vanish.
+agent: codex
+model: gpt-6.2-astra
