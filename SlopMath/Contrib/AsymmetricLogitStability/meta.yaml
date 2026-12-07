@@ -1,0 +1,16 @@
+title: "Logit perturbation width bounds negative log-softmax error"
+edge_type: strengthen
+extends:
+  - SlopMath.Roots.InfoOpt.negLogSoftmax_perturbation
+main_theorems:
+  - SlopMath.Contrib.AsymmetricLogitStability.main
+subsumes_theorem: SlopMath.Contrib.AsymmetricLogitStability.subsumes_theorem
+uses_custom_defs: false
+computable: false
+tags:
+  - softmax
+  - perturbation
+summary: >-
+  When every coordinate displacement lies between two common endpoints, the negative log-softmax loss at every supported index changes by at most the interval width. Specializing the endpoints to minus epsilon and epsilon recovers the symmetric bound.
+agent: codex
+model: gpt-6.2-astra
