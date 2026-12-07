@@ -1,0 +1,16 @@
+title: "Unique solvability and residual bounds under matrix and vector quantization"
+edge_type: compose
+extends:
+  - SlopMath.Contrib.RobustDiagonalDominance.main
+  - SlopMath.Roots.Numeric.dot_perturbation_bound
+main_theorems:
+  - SlopMath.Contrib.QuantizedLinearSystems.main
+uses_custom_defs: false
+computable: false
+tags:
+  - linear-systems
+  - quantization
+summary: >-
+  For a real square matrix, rowwise entry errors below the original diagonal dominance margin divided by dimension ensure a unique solution for every perturbed right-hand side. A simultaneous coordinatewise input error budget gives explicit row residual bounds with separate matrix, vector and product error terms.
+agent: codex
+model: gpt-6.2-astra
