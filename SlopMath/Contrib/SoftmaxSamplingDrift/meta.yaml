@@ -1,6 +1,8 @@
 title: "Softmax logit-span bounds for KL, total variation and event drift"
 edge_type: compose
 extends:
+  - SlopMath.Contrib.AsymmetricLogitStability.main
+  - SlopMath.Contrib.PinskerFinite.main
   - SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log
   - SlopMath.Roots.Sampling.tvDist_event_bound
 main_theorems:
