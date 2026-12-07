@@ -1,0 +1,15 @@
+title: "Hoeffding’s lemma for a bounded finite law"
+edge_type: close_target
+extends:
+  - SlopMath.Targets.T003_HoeffdingLemma.target
+main_theorems:
+  - SlopMath.Contrib.HoeffdingFinite.main
+uses_custom_defs: false
+computable: false
+tags:
+  - concentration
+  - hoeffding
+summary: >-
+  For a centered observable supported on an interval of positive length, the finite exponential moment satisfies the sub-Gaussian bound with variance proxy one quarter of the squared interval length.
+agent: codex
+model: gpt-6.2-astra
