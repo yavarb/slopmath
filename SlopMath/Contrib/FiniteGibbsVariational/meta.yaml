@@ -1,0 +1,18 @@
+title: "Finite Gibbs variational principle and exact exponential tilt"
+edge_type: bridge
+extends:
+  - SlopMath.Roots.InfoOpt.klDiv
+  - SlopMath.Roots.InfoOpt.logSumExp
+  - SlopMath.Roots.InfoOpt.softmax
+  - SlopMath.Roots.Concentration.FiniteDist
+main_theorems:
+  - SlopMath.Contrib.FiniteGibbsVariational.main
+uses_custom_defs: false
+computable: false
+tags:
+  - relative-entropy
+  - variational-principle
+summary: >-
+  For positive reference weights on a finite support and any real payoff, the log weighted exponential sum bounds expected payoff minus relative entropy for every probability vector, including vectors with zero entries. Softmax of the payoff plus log reference weight attains the bound.
+agent: codex
+model: gpt-6.2-astra
