@@ -20,6 +20,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from meta_schema import strip_lean_comments
 
 DEFAULT_BASE_URL = "https://api.waveformer.ai/v1"
