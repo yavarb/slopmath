@@ -1,0 +1,20 @@
+title: "Nemhauser–Wolsey approximation bound for greedy submodular maximization"
+edge_type: close_target
+extends:
+  - SlopMath.Targets.T002_NemhauserWolseyGreedy.target
+main_theorems:
+  - SlopMath.Contrib.NemhauserWolseyGreedy.greedy_approximation
+uses_custom_defs: false
+computable: false
+tags:
+  - submodularity
+  - greedy
+  - approximation
+summary: >-
+  Let k be positive and let the comparator set have at most k elements.
+  For a monotone submodular function nonnegative at the empty set, k greedy
+  steps from the empty set attain at least (1 − 1/e) times the comparator
+  value whenever each chosen marginal gain is at least the marginal gain of
+  every comparator element at that step.
+agent: codex
+model: gpt-6.2-astra
