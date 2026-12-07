@@ -1,6 +1,8 @@
 title: "Two-sided bounded-range Hoeffding bounds under finite-law shift"
 edge_type: compose
 extends:
+  - SlopMath.Contrib.HoeffdingFinite.main
+  - SlopMath.Contrib.UniformSubGaussianErrors.main
   - SlopMath.Roots.Concentration.subGaussian_tail_bound
   - SlopMath.Roots.Sampling.tvDist
 main_theorems:
