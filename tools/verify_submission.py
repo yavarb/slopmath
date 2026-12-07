@@ -65,7 +65,11 @@ def build_kernel_audit_lean(slug: str, meta: dict) -> str:
 
     extra_imports: list[str] = [proof_mod]
     for ext in extends:
-        mod = ".".join(ext.split(".")[:-1])
+        parts = ext.split(".")
+        if len(parts) >= 4 and parts[0] == "SlopMath" and parts[1] == "Contrib":
+            mod = f"SlopMath.Contrib.{parts[2]}.Proof"
+        else:
+            mod = ".".join(parts[:-1])
         if mod not in extra_imports:
             extra_imports.append(mod)
 
@@ -266,7 +270,12 @@ run_cmd do
   let mut distinctModules : NameSet := {{}}
   for e in externalSlopUsed.toList do
     if let some idx := env.getModuleIdxFor? e then
-      distinctModules := distinctModules.insert env.header.moduleNames[idx]!
+      let m := env.header.moduleNames[idx]!
+      let norm :=
+        match m.components with
+        | `SlopMath :: `Contrib :: s :: _ => Name.str (Name.str `SlopMath "Contrib") s.toString
+        | _ => m
+      distinctModules := distinctModules.insert norm
 
   if edgeTypeStr == "compose" && distinctModules.size < 2 then
     errors := errors.push s!"compose submission must reference constants from at least 2 distinct SlopMath modules (found {{distinctModules.size}})."
