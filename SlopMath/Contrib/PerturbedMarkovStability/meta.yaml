@@ -1,0 +1,17 @@
+title: "Geometric total variation stability for perturbed Markov kernels"
+edge_type: compose
+extends:
+  - SlopMath.Contrib.DobrushinGeometricMixing.main
+  - SlopMath.Contrib.PerturbedLyapunovDecay.main
+  - SlopMath.Roots.Sampling.tvDist_triangle
+main_theorems:
+  - SlopMath.Contrib.PerturbedMarkovStability.main
+uses_custom_defs: false
+computable: false
+tags:
+  - markov-chains
+  - total-variation
+summary: >-
+  Two finite Markov chains start from arbitrary laws and evolve under different kernels. If the exact kernel has row diameter at most rho below one and corresponding rows differ by at most epsilon in total variation, the distance at step n is bounded by geometric initial error plus epsilon divided by one minus rho.
+agent: codex
+model: gpt-6.2-astra
