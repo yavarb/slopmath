@@ -1,0 +1,16 @@
+title: "Two-sided bounded-range Hoeffding bounds under finite-law shift"
+edge_type: compose
+extends:
+  - SlopMath.Roots.Concentration.subGaussian_tail_bound
+  - SlopMath.Roots.Sampling.tvDist
+main_theorems:
+  - SlopMath.Contrib.UniformBoundedHoeffding.main
+uses_custom_defs: false
+computable: false
+tags:
+  - concentration
+  - total-variation
+summary: >-
+  For finitely many observables in a common bounded interval, each centered absolute deviation has the two-sided Hoeffding exponential tail. A simultaneous confidence radius controls the family under the nominal law, and the failure probability under reweighting increases by at most total variation.
+agent: codex
+model: gpt-6.2-astra
