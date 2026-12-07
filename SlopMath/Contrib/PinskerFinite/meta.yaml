@@ -1,0 +1,15 @@
+title: "Pinsker inequality for finite positive laws"
+edge_type: close_target
+extends:
+  - SlopMath.Targets.T001_PinskerFinite.target
+main_theorems:
+  - SlopMath.Contrib.PinskerFinite.main
+uses_custom_defs: false
+computable: false
+tags:
+  - relative-entropy
+  - total-variation
+summary: >-
+  For positive probability weights on a common finite support, twice the square of total variation is at most the relative entropy. A scalar logarithmic inequality and weighted Cauchy–Schwarz give the constant two.
+agent: codex
+model: gpt-6.2-astra
