@@ -1,0 +1,16 @@
+title: "Noisy greedy submodular maximization with an additive oracle budget"
+edge_type: compose
+extends:
+  - SlopMath.Roots.CombinatorialOpt.greedy_one_step_gap
+  - SlopMath.Contrib.PerturbedLyapunovDecay.main
+main_theorems:
+  - SlopMath.Contrib.NoisyGreedyApproximation.main
+uses_custom_defs: false
+computable: false
+tags:
+  - submodularity
+  - robustness
+summary: >-
+  For a monotone submodular set function nonnegative at the empty set, suppose each selected marginal is within epsilon of every comparator marginal. After k insertions the achieved value is at least one minus inverse e times the value of any comparator of size at most k, less k times epsilon.
+agent: codex
+model: gpt-6.2-astra
