@@ -1,0 +1,15 @@
+title: "Soundness of finite Lagrangian multi-cut bounds"
+edge_type: close_target
+extends:
+  - SlopMath.Targets.T005_LagrangianMultiCut.target
+main_theorems:
+  - SlopMath.Contrib.LagrangianMultiCut.main
+uses_custom_defs: false
+computable: false
+tags:
+  - optimization
+  - duality
+summary: >-
+  For a feasible point and a nonempty finite family of nonnegative multiplier vectors, any member whose relaxed objective is at most a proposed upper bound certifies that bound for the primal objective.
+agent: codex
+model: gpt-6.2-astra
