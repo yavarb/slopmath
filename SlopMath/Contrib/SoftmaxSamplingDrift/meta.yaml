@@ -1,0 +1,18 @@
+title: "Softmax logit-span bounds for KL, total variation and event drift"
+edge_type: compose
+extends:
+  - SlopMath.Contrib.AsymmetricLogitStability.main
+  - SlopMath.Contrib.PinskerFinite.main
+  - SlopMath.Roots.InfoOpt.negLogSoftmax_eq_neg_log
+  - SlopMath.Roots.Sampling.tvDist_event_bound
+main_theorems:
+  - SlopMath.Contrib.SoftmaxSamplingDrift.main
+uses_custom_defs: false
+computable: false
+tags:
+  - softmax
+  - total-variation
+summary: >-
+  For a nonempty finite support, an interval bounding every logit perturbation bounds the directed softmax KL divergence by its width. Pinsker's inequality gives a square-root total variation bound, which controls the absolute probability drift of every event.
+agent: codex
+model: gpt-6.2-astra
