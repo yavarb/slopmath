@@ -1,0 +1,16 @@
+title: "Finite-horizon noisy submodular greedy bounds from average marginal comparisons"
+edge_type: strengthen
+extends:
+  - SlopMath.Contrib.NoisyGreedyApproximation.main
+main_theorems:
+  - SlopMath.Contrib.DiscountedGreedyBound.main
+subsumes_theorem: SlopMath.Contrib.DiscountedGreedyBound.subsumes_uniform
+uses_custom_defs: false
+computable: false
+tags:
+  - submodularity
+  - robustness
+summary: >-
+  For a monotone submodular set function and a comparator of size at most positive k, each insertion need only match the mean remaining comparator marginal up to a nonnegative step error. From any starting set, the gap after any number of steps is bounded by the initial gap and the errors, each discounted by a power of one minus one over k. This quantifies the cost of errors at different stages and implies the earlier uniform guarantee.
+agent: codex
+model: gpt-6
